@@ -7,20 +7,25 @@ Second download the latest copy of the [[boost|http://www.boost.org]] library fr
 As of this writing, it was 1.44.0 so I clicked on that item and chose to download the smallest one, which was the tar.bz2 file, which uncompresses just fine on the mac.  When you uncompress this you end up with a folder named "boost_1_44_0".
 
 Now open the Terminal app in the Utilities folder.  Type "cd " ( with the space ) and drag the "boost_1_44_0" folder onto the terminal window.  It will then put in the path to that folder.  Hit enter.  Then type the following commands :
+
 ```console
 ./bootstrap.sh
-./bjam architecture=combined```
+./bjam architecture=combined
+```
 
 The first command will be quite quick, but the second will take a while.  You will probably get a bunch of warnings, but if it's all succeeded you should have some lines at the end like :
 
 ```console
 ...failed updating 8 targets...
 ...skipped 282 targets...
-...updated 522 targets...```
+...updated 522 targets...
+```
 
 When its all complete, open the following folder :
 
+```console
 boost_1_44_0/stage/lib/
+```
 
 The two files you need are called "libboost_system.a" and "libboost_filesystem.a".  Just put that folder aside for now.
 
