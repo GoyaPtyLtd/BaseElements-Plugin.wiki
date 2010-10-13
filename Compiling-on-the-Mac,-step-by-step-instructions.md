@@ -1,7 +1,3 @@
-Although there are some "sparse" instructions included with the our BaseElements plugin as to how to compile it, I thought I'd write up a step by step for those who don't do this level of programming themselves usually ( myself included ), but would like to give it a try.
-
-These are instructions for the Mac, I don't have access to all the tools required for Windows, if someone would like to try the same on Windows and document their steps I'd love to hear about it.
-
 First, you're going to need apple's developer tools installed.  So this means XCode and all of the command line tools as well.  You can get these from apple's developer site.
 
 Second download the latest copy of the [[boost|http://www.boost.org]] library from this page : 
