@@ -1,51 +1,51 @@
 # Functions by Type :
 
 **Dialogs**
-BE_AlternateButton
-BE_CancelButton
-BE_DisplayDialog
-BE_OKButton
-BE_SelectFile
-BE_SelectFolder
+* BE_AlternateButton
+* BE_CancelButton
+* BE_DisplayDialog
+* BE_OKButton
+* BE_SelectFile
+* BE_SelectFolder
 
 **Clipboard**
-BE_ClipboardFormats
-BE_ClipboardText
-BE_SetClipboardText
+* BE_ClipboardFormats
+* BE_ClipboardText
+* BE_SetClipboardText
 
 **File**
-BE_CopyFile
-BE_CreateFolder
-BE_DeleteFile
-BE_FileExists
-BE_ListFilesInFolder
-BE_MoveFile
-BE_ReadTextFromFile
-BE_SelectFile
-BE_SelectFolder
-BE_StripInvalidUTF16CharactersFromXMLFile
-BE_WriteTextToFile
+* BE_CopyFile
+* BE_CreateFolder
+* BE_DeleteFile
+* BE_FileExists
+* BE_ListFilesInFolder
+* BE_MoveFile
+* BE_ReadTextFromFile
+* BE_SelectFile
+* BE_SelectFolder
+* BE_StripInvalidUTF16CharactersFromXMLFile
+* BE_WriteTextToFile
 
 **XSLT**
-BE_ApplyXSLT
+* BE_ApplyXSLT
 
 **Shell**
-BE_ExecuteShellCommand
+* BE_ExecuteShellCommand
 
 **URL**
-BE_OpenURL
+* BE_OpenURL
 
 **FileMaker**
-BE_FileMaker_Fields
-BE_FileMaker_Tables
+* BE_FileMaker_Fields
+* BE_FileMaker_Tables
 
 **Misc**
-BE_ExtractScriptVariables
-BE_StripInvalidUTF16CharactersFromXMLFile
+* BE_ExtractScriptVariables
+* BE_StripInvalidUTF16CharactersFromXMLFile
 
 **Version**
-BE_Version
-BE_VersionAutoUpdate
+* BE_Version
+* BE_VersionAutoUpdate
 
 Notes about file paths : The paths used by the plugin are Operating System paths, not FileMaker paths.  To get an example of the sorts of paths required, use the BE_SelectFile function, and choose a file with a known path.
 
