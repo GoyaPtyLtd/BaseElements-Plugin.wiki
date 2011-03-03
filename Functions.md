@@ -1,6 +1,7 @@
-# Functions by Type :
+# Functions by Type
 
 **Dialogs**
+
 * BE_AlternateButton
 * BE_CancelButton
 * BE_DisplayDialog
@@ -9,11 +10,13 @@
 * BE_SelectFolder
 
 **Clipboard**
+
 * BE_ClipboardFormats
 * BE_ClipboardText
 * BE_SetClipboardText
 
 **File**
+
 * BE_CopyFile
 * BE_CreateFolder
 * BE_DeleteFile
@@ -27,23 +30,29 @@
 * BE_WriteTextToFile
 
 **XSLT**
+
 * BE_ApplyXSLT
 
 **Shell**
+
 * BE_ExecuteShellCommand
 
 **URL**
+
 * BE_OpenURL
 
 **FileMaker**
+
 * BE_FileMaker_Fields
 * BE_FileMaker_Tables
 
 **Misc**
+
 * BE_ExtractScriptVariables
 * BE_StripInvalidUTF16CharactersFromXMLFile
 
 **Version**
+
 * BE_Version
 * BE_VersionAutoUpdate
 
