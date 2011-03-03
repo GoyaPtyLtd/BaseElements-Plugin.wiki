@@ -1,0 +1,301 @@
+# Functions by Type :
+
+**Dialogs**
+BE_AlternateButton
+BE_CancelButton
+BE_DisplayDialog
+BE_OKButton
+BE_SelectFile
+BE_SelectFolder
+
+**Clipboard**
+BE_ClipboardFormats
+BE_ClipboardText
+BE_SetClipboardText
+
+**File**
+BE_CopyFile
+BE_CreateFolder
+BE_DeleteFile
+BE_FileExists
+BE_ListFilesInFolder
+BE_MoveFile
+BE_ReadTextFromFile
+BE_SelectFile
+BE_SelectFolder
+BE_StripInvalidUTF16CharactersFromXMLFile
+BE_WriteTextToFile
+
+**XSLT**
+BE_ApplyXSLT
+
+**Shell**
+BE_ExecuteShellCommand
+
+**URL**
+BE_OpenURL
+
+**FileMaker**
+BE_FileMaker_Fields
+BE_FileMaker_Tables
+
+**Misc**
+BE_ExtractScriptVariables
+BE_StripInvalidUTF16CharactersFromXMLFile
+
+**Version**
+BE_Version
+BE_VersionAutoUpdate
+
+Notes about file paths : The paths used by the plugin are Operating System paths, not FileMaker paths.  To get an example of the sorts of paths required, use the BE_SelectFile function, and choose a file with a known path.
+
+***
+
+## BE_AlternateButton
+
+Returns true when the user clicks the alternateButton option of the BE_DisplayDialog function.
+
+Version : 1.0
+Parameters : None
+Result : True or False
+
+## BE_ApplyXSLT ( xmlPath; xslt; outputPath )
+
+Applies the XSLT given by the _xslt_ parameter, to the XML file at _xmlPath_, and writes the output to _outputPath_.  
+
+Version : 1.0
+Parameters :
+	xmlPath : a system file path.
+	xslt : the text content of the xslt to process with.
+	xmlPath : a system file path for the output file.
+
+Result : 0 when successful.  Otherwise will return any error text that the process generates.
+
+## BE_CancelButton
+
+Returns true when the user clicks the cancelButton option of the BE_DisplayDialog function.
+
+Version : 1.0
+Parameters : None
+Result : True or False
+
+## BE_ClipboardFormats
+
+Returns a return delimited list of the formats of the content of the current clipboard.
+
+Version : 1.0
+Parameters : None
+Result : A text list of clipboard formats
+
+## BE_ClipboardText ( format )
+
+Tries to convert the item on the current clipboard, designated by the _format_ passed to the function.  The function will only deal with text objects, so other clipboard types are ignored.
+
+Version : 1.0
+Parameters : None
+Result : The content of the clipboard, or empty for non-text objects.
+
+## BE_CopyFile ( from; to )
+
+Copies the file specified in the _from_ parameter, to the location in the _to_ parameter.
+
+Version : 1.1
+Parameters :
+	from : a system file path.
+	to : a system file path.
+Result : 0 for a successful copy, or an OS error number for failure. eg 17 if a file already exists with the to name.  In that case the file isn't copied, original file in the to location is not overwritten.
+
+## BE_CreateFolder ( path )
+
+Creates a new folder at the location _path_.  This doesn't create any subfolders required, so will only create one folder at a time.
+
+Version : 1.0
+Parameters :
+	path : a system file path.
+Result : 0 for success, or an OS error number for failure, eg : 2 if the folder was not created successfully (usually because the path is invalid).
+
+## BE_DeleteFile ( path )
+
+Deletes the file at location _path_.  This function doesn't send files to the trash or recycle bin, so use with caution.  Files deleted are gone.
+
+Version : 1.0
+Parameters :
+	path : a system file path.
+Result : 0 for success, 0 if the file doesn't exist, 1 if the file to delete is locked and can't be deleted, or an OS error number for failure.
+
+## BE_DisplayDialog ( title; message; defaultButton {; cancelButton; alternateButton } )
+
+Puts up a dialog almost exactly the same as the one that you can get with the Show Custom Dialog script step, minus the fields, but with the additional option of allowing programmable button names.  Use this as a replacement for this step when calculated buttons are required.
+
+Version : 1.0
+Parameters :
+	title : the dialog title.
+	message : the content of the dialog.
+	defaultButton : required - the left most button text.
+	cancelButton ( optional ) : when empty or not included this button will not be shown.
+	alternateButton ( optional ) : when empty or not included this button will not be shown. 
+Result : A number corresponding to which button is pressed : 1= defaultButton, 2= cancelButton, 3= alternateButton.
+
+## BE_ExecuteShellCommand ( command )
+
+Performs a command line script of the _command_ parameter.  Essentially the same as using Terminal on the Mac, or CMD.exe on Windows.
+
+Version : 1.1
+Parameters :
+	command : the content of the command to run.
+Result : the result of the command, if any.
+
+## BE_ExtractScriptVariables ( calculation )
+
+Takes a block of text as the parameter _calculation_, and returns a paragraph delimited list of all of the variables in the text.  For example you can run this on the text of a calculation and it tells you which variables, both global and local, are in the text.
+
+Version : 1.0
+Parameters :
+	calculation : a FileMaker calculation text block.
+Result : a list of variables in the text, if any.
+
+## BE_FileExists ( path )
+
+Checks if the file or folder given in the _path_ exists and returns True or False.  For folders it accepts the name of the folder (and reports existence correctly) with or without a trailing "/".
+
+Version : 1.0
+Parameters :
+	path : a system file path.
+Result : True if the file exists, False if the path doesn't correspond to a file.
+
+## BE_FileMaker_Fields
+
+Returns a list of the fields in open files.
+
+Version : 1.1
+Parameters : None
+Result :  returns a list of fields with the following values separated by tabs :
+	table occurrence name
+	name
+	type
+	id
+	class
+	repetitions
+	modification count 
+
+## BE_FileMaker_Tables
+
+Returns a list of the fields in open files.
+
+Version : 1.1
+Parameters : None
+Result : returns a list of TOs with the following values separated by tabs :
+	table occurrence name
+	table occurrence id
+	table name
+	file name
+	schema modification count 
+
+## BE_ListFilesInFolder ( path )
+
+Lists the contents of a folder at the _path_, both files and folders.
+
+Version : 1.1
+Parameters :
+	path : a system file path.
+Result : a return separated list of file or folder names.  Returns a ? if the path is invalid.
+
+## BE_MoveFile ( from; to )
+
+Moves the file specified in the _from_ parameter, to the location in the _to_ parameter.
+
+Version : 1.1
+Parameters :
+	from : a system file path.
+	to : a system file path.
+Result : 0 for a successful move, or an OS error number for failure.
+
+## BE_OKButton
+
+Returns true when the user clicks the defaultButton option of the BE_DisplayDialog function.
+
+Version : 1.0
+Parameters : None
+Result : True or False
+
+## BE_OpenURL ( url )
+
+Sends the _url_ to the users default web browser.
+
+Version : 1.1
+Parameters :
+	url : a url.
+Result : no result.
+
+## BE_ReadTextFromFile ( path )
+
+Reads the contents of the file at _path_ as text and returns the content.
+
+Version : 1.0
+Parameters :
+	path : a system file path.
+Result : content of the file if it exists, ? for an invalid path or a system level error code for a failure to read the file.
+
+## BE_SelectFile ( prompt )
+
+Displays the standard OS select file dialog.  Changes the title of the dialog to the _prompt_ specified.
+
+Version : 1.0
+Parameters :
+	prompt : the text to display in the dialog.
+Result : the path to the file selected, or an empty string if the user cancels.
+
+## BE_SelectFolder ( prompt )
+
+Displays the standard OS select folder dialog which doesn't allow you to choose a file, only a folder.  Changes the title of the dialog to the _prompt_ specified.
+
+Version : 1.0
+Parameters :
+	prompt : the text to display in the dialog.
+Result : the path to the folder selected, or an empty string if the user cancels.
+
+## BE_SetClipboardText ( text; format )
+
+Sets the clipboard to the _text_ and applies a clipboard _format_.  Clipboard formats are usually set by the application and depend on the content types.  When setting a type it's best to copy a sample and then use BE_ClipboardFormats to see what types are used.  You only need to apply a single _format_ when setting the clipboard.
+
+Version : 1.0
+Parameters :
+	text : the text to set the clipboard to.
+	format : the format code for the content.
+Result : the path to the file selected, or an empty string if the user cancels.
+
+## BE_StripInvalidUTF16CharactersFromXMLFile ( path )
+
+Modifies the content of the text file at _path_ and removes any Invalid UTF16 characters from the file.
+
+Version : 1.0
+Parameters :
+	path : a system file path.
+Result : an empty string on success or an OS level error code on failure.
+
+## BE_Version
+
+The text of the plugin version name and number.
+
+Version : 1.0
+Parameters : None
+Result : The version text.
+
+## BE_VersionAutoUpdate
+
+The text of the plugin number, formatted as an 8 digit number.
+
+Version : 1.0
+Parameters : None
+Result : The version number.
+
+## BE_WriteTextToFile ( path; text {; append} )
+
+Writes the contents specified in _text_ to the file at the _path_.  Using the optional _append_ parameter you can choose to either write a new file ( or overwrite an existing one ), or to append the text to the end of the file.
+
+Version : 1.0
+Parameters :
+	path : a system file path.
+	text : the contents to write to the file.
+	path ( optional ) : True or False - True will append to the file, False or no parameter will either write over an existing file or set the contents of a new file.
+Result : 0 on success, ? for an invalid path and a OS error code on failures.
