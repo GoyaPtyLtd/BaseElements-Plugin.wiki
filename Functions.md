@@ -1,5 +1,3 @@
-# Functions
-
 ## Functions by Type
 
 **Dialogs**
