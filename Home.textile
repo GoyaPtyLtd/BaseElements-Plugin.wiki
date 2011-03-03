@@ -1,1 +1,49 @@
 Welcome to the BaseElements-Plugin wiki!
+
+The BaseElements plugin is a free and open source plugin, available to everyone to extend the built in functions of FileMaker Pro.
+
+<strong>Free to use</strong>
+
+There are no licence fees or restrictions on the plugin, you can use as many copies of it as you want on as many machines as you want.  It's available for Mac and Windows and all functions work equally on both platforms.
+
+<strong>Free to extend</strong>
+
+The BaseElements plugin is also open source, meaning it's free to adapt and extend to your own desires.  You can take the source code and add or remove functions, rename it and re-compile to your own specifications.
+
+There is documentation available here on how to build the source code for both windows and mac :
+
+[[Building-the-plugin-on-Windows]]
+[[Compiling-on-the-Mac,-step-by-step-instructions]]
+
+<strong>Documentation</strong>
+
+A full list of the functions and the details of them is available here on the wiki page :
+
+[[Functions]]
+
+<strong>Licence</strong>
+
+The plugin is distributed using the "New BSD License".  Basically this means you are free to share, copy, distribute and transmit this work, and you're free to adapt it to your own projects.  You can't call any derived products "BaseElements" or state that they're endorsed by Goya.  And you must retain the copyright and licence in any source code you distribute and reproduce them in documentation for binary distributions.
+
+If you'd like to use it for some other purpose, or in another way please contact us.
+
+A better explanation, including links to the full licence and legal code is available on the <a href="http://creativecommons.org/licenses/BSD/">creative commons website</a>.
+
+<strong>History</strong>
+
+Originally this plugin was developed to allow us to extend our BaseElements product with a single function that performs, dialog and xslt functions not otherwise available inside FileMaker.  Although there were some options for doing all of the parts of this, there wasn't anything that we were happy with that did all of this in a single plugin.  So we wrote our own.
+
+And seeing as were weren't in the business of selling plugins, we decided that the FileMaker community would benefit the most if the plugin and it's code was available to all.
+
+<strong>Download</strong>
+
+Full versions of the latest release can always be found at the following links :
+
+<a href="http://github.com/downloads/nickorr/BaseElements-Plugin/BaseElements.fmplugin.zip">Mac Version</a>
+<a href="http://github.com/downloads/nickorr/BaseElements-Plugin/BaseElements.zip">Windows Version</a>
+
+<strong>Support</strong>
+
+As the source is freely available and the plugin is also free, we don't provide direct support for the plugin when used in your own projects, except via the github wiki and issues pages.  We can provide paid implementation or support as required, please <a href="/contact">contact</a> us for more details.
+
+If you're having a plugin related issue with one of our products, there are specific product related support pages for both <a href="http://baseelements.goya.com.au/">BaseElements</a> and <a href="http://updatemanager.goya.com.au/">UpdateManager</a>. 
