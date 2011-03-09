@@ -189,7 +189,7 @@ Result :  returns a list of fields with the following values separated by tabs :
 
 ## BE_FileMaker_Tables
 
-Returns a list of the fields in open files.
+Returns a list of the Tables in open files.
 
 Version : 1.1  
 Result : returns a list of TOs with the following values separated by tabs :  
