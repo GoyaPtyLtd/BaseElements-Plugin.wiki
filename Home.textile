@@ -15,6 +15,8 @@ There is documentation available here on how to build the source code for both w
 [[Building-the-plugin-on-Windows]]
 [[Compiling-on-the-Mac,-step-by-step-instructions]]
 
+We do have plans already to add other functions to this plugin.  See the [[Todo-list,-ideas-and-timelines]], but if you don't want to wait for us to implement something we'd love for you to sponsor a function or even code it yourself and we'll add it.
+
 <strong>Documentation</strong>
 
 A full list of the functions and the details of them is available here on the wiki page :
