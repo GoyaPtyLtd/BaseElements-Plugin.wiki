@@ -11,7 +11,7 @@ XPath functions.
 DoSQL main function.
 HTTP processing via curl.
 
-Version 1.3 - Next
+## Version 1.3 - Next
 
 MD5 operations to validate keys etc.
 Adapting the SQL to simpler functions like individual Select, or Create etc.
@@ -19,7 +19,7 @@ Zip and Unzip.
 http requests that work with files as well as text.
 ??
 
-Future and ideas
+## Future and ideas
 
 iconv functions for converting different text encodings.
 Progress Dialogs
