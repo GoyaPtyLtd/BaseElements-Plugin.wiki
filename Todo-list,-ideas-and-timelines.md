@@ -27,3 +27,4 @@ A Test version ( 1.2a2 ) is available to [download for mac](http://www.goya.com.
 * iconv functions for converting different text encodings.
 * Progress Dialogs
 * SMTP?  Any ideas for libraries to use for this?
+* IMAP?  Ability to add mails to folders or monitor folders would be handy.
