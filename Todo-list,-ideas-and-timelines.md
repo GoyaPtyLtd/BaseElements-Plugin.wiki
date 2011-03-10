@@ -2,23 +2,23 @@ This page is to keep track of ideas for future development and plans for updates
 
 ## Version 1.0 - Complete
 
-Dialogs.
-Clipboard Get and Set.
-Create Folders.
-Delete File.
-File Exists.
-Extract Script Variables.
-Read and Write Text files.
-Select File and Folder dialogs.
+* Dialogs.
+* Clipboard Get and Set.
+* Create Folders.
+* Delete File.
+* File Exists.
+* Extract Script Variables.
+* Read and Write Text files.
+* Select File and Folder dialogs.
 
 ## Version 1.1 - Complete
 
-Copy File, Move File.
-Execute Shell.
-FileMaker Fields.
-FileMaker Tables.
-List Files in Folder.
-Open URL.
+* Copy File, Move File.
+* Execute Shell.
+* FileMaker Fields.
+* FileMaker Tables.
+* List Files in Folder.
+* Open URL.
 
 ## Version 1.2 - In Development
 
