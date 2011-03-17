@@ -1,5 +1,9 @@
 First, you're going to need apple's developer tools installed.  So this means XCode and all of the command line tools as well.  You can get these from apple's developer site.
 
+**About XCode 4**
+
+Be aware the XCode 4 won't build the PPC version of the plugin, so if you need this functionality you need to stay with XCode 3.x for now.  Which also means it's likely in the future that FileMaker will be a x86 only version too, and so the PPC support is probably on it's way out.  We have a PPC version of this plugin because it was requested by some users, so we will retain it at this point, but for how long, I'm not sure.
+
 Second download the latest copy of the [[boost|http://www.boost.org]] library from this page : 
 
 [[http://sourceforge.net/projects/boost/files/boost/]]
