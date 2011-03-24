@@ -29,6 +29,7 @@ This page is to keep track of ideas for future development and plans for updates
 * Execute Scripts.  (Done - Needs Testing)
 * Zip and Unzip.
 * MD5 operations to validate keys etc.
+* Add options for the ListFiles to also do folders.
 
 A Test version ( 1.2a2 ) is available to [download for mac](http://www.goya.com.au/files/beplugin/1.2a2/BaseElements.fmplugin.zip).
 
