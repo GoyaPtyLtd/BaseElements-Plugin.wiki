@@ -207,7 +207,7 @@ Version : 1.1
 Parameters :  
 path : a system file path.  
 
-Result : a return separated list of file or folder names.  Returns a ? if the path is invalid.  
+Result : a return separated list of file names.  Returns a ? if the path is invalid.  
 
 ## BE_MoveFile ( from; to )
 
