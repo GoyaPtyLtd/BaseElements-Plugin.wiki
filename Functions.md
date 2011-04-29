@@ -310,6 +310,6 @@ Version : 1.0
 Parameters :  
 path : a system file path.  
 text : the contents to write to the file.  
-path ( optional ) : True or False - True will append to the file, False or no parameter will either write over an existing file or set the contents of a new file.  
+append ( optional ) : True or False - True will append to the file, False or no parameter will either write over an existing file or set the contents of a new file.  
 
 Result : 0 on success, ? for an invalid path and a OS error code on failures.  
