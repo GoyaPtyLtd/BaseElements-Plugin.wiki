@@ -290,7 +290,7 @@ Result : an empty string on success or an OS level error code on failure.
 
 ## BE_Version
 
-The text of the plugin version name and number.
+The he plugin version number as text. For example: "1.1.3".
 
 Version : 1.0  
 Result : The version text.  
