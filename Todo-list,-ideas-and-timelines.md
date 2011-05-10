@@ -48,3 +48,4 @@ A Test version ( 1.2a2 ) is available to [download for mac](http://www.goya.com.
 * PDF. Optimize file size, join 2 files. 
 * Files. Get file size, File Open.
 * Dialogs. Progress, icons, fields, ??
+* Integrating the Karelia iMedia Browser : http://code.google.com/p/imedia/
