@@ -27,16 +27,18 @@ This page is to keep track of ideas for future development and plans for updates
 * DoSQL main function.  (Done - Needs Testing)
 * HTTP ( and HTTPS and FTP ) text only processing via curl.  (Done - Needs Testing)
 * Execute Scripts.  (Done - Needs Testing)
+* MD5 and SHA hashing operations to validate keys.  (Done - Needs Testing)
 * Zip and Unzip.
-* MD5 operations to validate keys etc.
 * Add options for the ListFiles to also do folders.
+* Add MacRoman encoding the text functions.
+* http requests that work with files as well as text.
+* Modify the Copy function to also work with folders.
 
-A Test version ( 1.2a2 ) is available to [download for mac](http://www.goya.com.au/files/beplugin/1.2a2/BaseElements.fmplugin.zip).
+A Test version ( 1.2a3 ) is available to download for [Mac](http://www.goya.com.au/files/beplugin/1.2a3/BaseElements.fmplugin.zip) or [Windows](http://www.goya.com.au/files/beplugin/1.2a3/BaseElements.fmx.zip).
 
 ## Version 1.3 - Next
 
 * Adapting the SQL to simpler functions like individual Select, or Create etc.
-* http requests that work with files as well as text.
 * ??
 
 ## Future and ideas
