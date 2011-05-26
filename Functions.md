@@ -109,6 +109,14 @@ to : a system file path.
 
 Result : 0 for a successful copy, or an OS error number for failure. eg 17 if a file already exists with the to name.  In that case the file isn't copied, original file in the to location is not overwritten.  
 
+This function does not behave the same as /bin/cp. 
+
+Important to note that the 'to' path needs to end with the desired name of the file.
+
+eg. BE_CopyFile ( /Users/username/Desktop/fileA.fp7; /Users/username/path/to/file/fileA_copy.fp7 )
+
+
+
 ## BE_CreateFolder ( path )
 
 Creates a new folder at the location _path_.  This doesn't create any subfolders required, so will only create one folder at a time.
