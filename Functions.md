@@ -179,7 +179,7 @@ Version : 1.0
 Parameters :  
 path : a system file path. 
  
-Result : True if the file exists, False if the path doesn't correspond to a file.  
+Result : True ( 1 ) if the file exists, False ( 0 ) if the path doesn't correspond to a file - ie file not found.  
 
 ## BE_FileMaker_Fields
 
