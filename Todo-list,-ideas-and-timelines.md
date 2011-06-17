@@ -52,3 +52,4 @@ A Test version ( 1.2a3 ) is available to download for [Mac](http://www.goya.com.
 * Dialogs. Progress, icons, fields, ??
 * Integrating the Karelia iMedia Browser : http://code.google.com/p/imedia/
 * Automatic storage and retrieval of application preferences ( like using the OS X defaults command )
+* CalDav integration : http://caldav.calconnect.org/implementations/librariestools.html
