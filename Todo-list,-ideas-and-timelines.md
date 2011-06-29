@@ -20,36 +20,38 @@ This page is to keep track of ideas for future development and plans for updates
 * List Files in Folder.
 * Open URL.
 
-## Version 1.2 - In Development
+## Version 1.2 - Available in beta.
 
-* XSLT functions for in memory translations.  (Done)
-* XPath functions.  (Done)
-* DoSQL main function.  (Done - Needs Testing)
-* HTTP ( and HTTPS and FTP ) text only processing via curl.  (Done - Needs Testing)
-* Execute Scripts.  (Done - Needs Testing)
-* MD5 and SHA hashing operations to validate keys.  (Done - Needs Testing)
-* Zip and Unzip.
+Downloads are available for [Mac](http://www.goya.com.au/files/beplugin/1.2b1/BaseElements.fmplugin.zip) or [Windows](http://www.goya.com.au/files/beplugin/1.2b1/BaseElements.fmx.zip).
+
+* XSLT functions for in memory translations.
+* XPath functions.
+* DoSQL main function.
+* HTTP ( and HTTPS and FTP ) text only processing via curl.
+* Execute Scripts.
+* MD5 and SHA hashing operations to validate keys.
 * Add options for the ListFiles to also do folders.
-* Add MacRoman encoding the text functions.
 * http requests that work with files as well as text.
-
-A Test version ( 1.2a3 ) is available to download for [Mac](http://www.goya.com.au/files/beplugin/1.2a3/BaseElements.fmplugin.zip) or [Windows](http://www.goya.com.au/files/beplugin/1.2a3/BaseElements.fmx.zip).
+* Modify the Copy function to also work with folders.
 
 ## Version 1.3 - Next
 
+* Zip and Unzip.
+* Add MacRoman encoding to the text functions.
+
+## Version 1.4 - Soonish
+
 * Adapting the SQL to simpler functions like individual Select, or Create etc.
-* Modify the Copy function to also work with folders.
+* Automatic storage and retrieval of application preferences ( like using the OS X defaults command )
 * ??
 
 ## Future and ideas
 
 * iconv functions for converting different text encodings.
-* Progress Dialogs
 * SMTP?  Any ideas for libraries to use for this?
 * IMAP?  Ability to add mails to folders or monitor folders would be handy.
 * PDF. Optimize file size, join 2 files. 
 * Files. Get file size, File Open.
 * Dialogs. Progress, icons, fields, ??
 * Integrating the Karelia iMedia Browser : http://code.google.com/p/imedia/
-* Automatic storage and retrieval of application preferences ( like using the OS X defaults command )
 * CalDav integration : http://caldav.calconnect.org/implementations/librariestools.html
