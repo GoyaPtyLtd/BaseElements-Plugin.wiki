@@ -27,15 +27,15 @@ Downloads are available for [Mac](http://www.goya.com.au/files/beplugin/1.2b1/Ba
 * XSLT functions for in memory translations.
 * XPath functions.
 * DoSQL main function.
-* HTTP ( and HTTPS and FTP ) text only processing via curl.
+* HTTP ( and FTP ) text and file processing via curl.
 * Execute Scripts.
 * MD5 and SHA hashing operations to validate keys.
 * Add options for the ListFiles to also do folders.
-* http requests that work with files as well as text.
 * Modify the Copy function to also work with folders.
 
 ## Version 1.3 - Next
 
+* Add HTTPS to the url functions.
 * Zip and Unzip.
 * Add MacRoman encoding to the text functions.
 
