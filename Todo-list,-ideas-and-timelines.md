@@ -20,9 +20,7 @@ This page is to keep track of ideas for future development and plans for updates
 * List Files in Folder.
 * Open URL.
 
-## Version 1.2 - Available in beta.
-
-Downloads are available for [Mac](http://www.goya.com.au/files/beplugin/1.2b1/BaseElements.fmplugin.zip) or [Windows](http://www.goya.com.au/files/beplugin/1.2b1/BaseElements.fmx.zip).
+## Version 1.2 - Complete.
 
 * XSLT functions for in memory translations.
 * XPath functions.
@@ -38,11 +36,11 @@ Downloads are available for [Mac](http://www.goya.com.au/files/beplugin/1.2b1/Ba
 * Add HTTPS to the url functions.
 * Zip and Unzip.
 * Add MacRoman encoding to the text functions.
+* Automatic storage and retrieval of application preferences ( like using the OS X defaults command )
 
 ## Version 1.4 - Soonish
 
 * Adapting the SQL to simpler functions like individual Select, or Create etc.
-* Automatic storage and retrieval of application preferences ( like using the OS X defaults command )
 * ??
 
 ## Future and ideas
