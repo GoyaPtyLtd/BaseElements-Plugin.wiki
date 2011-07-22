@@ -42,7 +42,7 @@ And seeing as were weren't in the business of selling plugins, we decided that t
 Full versions of the latest release can always be found at the following links :
 
 <a href="http://github.com/downloads/nickorr/BaseElements-Plugin/BaseElements.fmplugin.zip">Mac Version</a>
-<a href="http://github.com/downloads/nickorr/BaseElements-Plugin/BaseElements.zip">Windows Version</a>
+<a href="http://github.com/downloads/nickorr/BaseElements-Plugin/BaseElements.fmx.zip">Windows Version</a>
 
 As at version 1.2, the plugin will work Mac ( PPC and Intel ) and Windows.  It's compiled by default as compatible with FileMaker Pro 10 or later ( including 11 ) although it would be technically possible to update it to work with earlier versions if required.
 
