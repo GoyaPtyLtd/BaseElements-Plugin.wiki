@@ -277,7 +277,7 @@ Does a http GET function and returns the results.  This uses the curl library so
 Version : 1.2
 Parameters :  
 url : the url to retrieve.  
-filename ( optional ) : 
+filename ( optional ) : Required if you're saving the contents of the url ( i.e. text or a file ) into a container field.  The container field uses the name supplied here for the name of the resulting file.
 username ( optional ) : The username if the url requires authentication.
 password ( optional ) : The password if the url requires authentication.
 
