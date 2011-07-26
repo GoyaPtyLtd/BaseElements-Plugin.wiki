@@ -33,10 +33,13 @@ This page is to keep track of ideas for future development and plans for updates
 
 ## Version 1.3 - Next
 
+* Modify the SQL calls to use the new SQL API on FMP 11 and later - Done.
 * Add HTTPS to the url functions.
 * Zip and Unzip.
 * Add MacRoman encoding to the text functions.
 * Automatic storage and retrieval of application preferences ( like using the OS X defaults command )
+
+An alpha release is available now for [Mac](http://www.goya.com.au/files/beplugin/1.3a1/BaseElements.fmplugin.zip) and [Windows](http://www.goya.com.au/files/beplugin/1.3a1/BaseElements.fmx.zip).
 
 ## Version 1.4 - Soonish
 
