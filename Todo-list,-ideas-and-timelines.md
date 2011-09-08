@@ -25,7 +25,7 @@ This page is to keep track of ideas for future development and plans for updates
 * XSLT functions for in memory translations.
 * XPath functions.
 * DoSQL main function.
-* HTTP ( and FTP ) text and file processing via curl.
+* HTTP GET ( and FTP ) text and file processing via curl.
 * Execute Scripts.
 * MD5 and SHA hashing operations to validate keys.
 * Add options for the ListFiles to also do folders.
@@ -48,6 +48,7 @@ An alpha release is available now for [Mac](http://www.goya.com.au/files/beplugi
 
 ## Future and ideas
 
+* HTTP POST
 * iconv functions for converting different text encodings.
 * SMTP?  Any ideas for libraries to use for this?
 * IMAP?  Ability to add mails to folders or monitor folders would be handy.
