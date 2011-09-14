@@ -38,6 +38,8 @@ This page is to keep track of ideas for future development and plans for updates
 * Zip and Unzip.
 * Add MacRoman encoding to the text functions.
 * Automatic storage and retrieval of application preferences ( like using the OS X defaults command )
+* optional starting folder for the select file and folder functions.
+* open file function
 
 An alpha release is available now for [Mac](http://www.goya.com.au/files/beplugin/1.3a1/BaseElements.fmplugin.zip) and [Windows](http://www.goya.com.au/files/beplugin/1.3a1/BaseElements.fmx.zip).
 
