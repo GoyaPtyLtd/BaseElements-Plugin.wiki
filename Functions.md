@@ -442,7 +442,7 @@ namespaceList ( optional ) : Namespace list. Format "prefix1=href1 prefix2=href2
 
 Result : the text content of the nodes at the xpath location.  
 
-## BE_WriteTextToFile ( path; text {; append} )
+## BE_XPathAll ( xml; xpath {; namespaceList } )
 
 This finds all instances of a node at the path _xpath_ within the text _xml_. 
 
