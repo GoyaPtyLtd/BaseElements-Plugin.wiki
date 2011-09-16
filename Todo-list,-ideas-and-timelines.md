@@ -59,3 +59,9 @@ An alpha release is available now for [Mac](http://www.goya.com.au/files/beplugi
 * Dialogs. Progress, icons, fields, ??
 * Integrating the Karelia iMedia Browser : http://code.google.com/p/imedia/
 * CalDav integration : http://caldav.calconnect.org/implementations/librariestools.html
+
+Sponsoring or contributing to new functionality.
+
+We have also considered having new functionality sponsored, so we can contract out the development of whatever functions people would like.  Either on an individual basis, or a donations type box where we say function X is going to cost $Y, please donate and once we've raised enough to make it happen we'll organise to have it coded up.
+
+If anyone has suggestions about web sites or software that would help in managing such a donation system please contact us and let us know.
