@@ -33,13 +33,16 @@ This page is to keep track of ideas for future development and plans for updates
 
 ## Version 1.3 - Next
 
-* Modify the SQL calls to use the new SQL API on FMP 11 and later - Done.
-* Add HTTPS to the url functions.
+* Add HTTPS to the url functions - Done.
+* Automatic storage and retrieval of application preferences ( like using the OS X defaults command ) Done.
+
+A alpha release of 1.3 with this new functionality can be download for [Mac](http://www.goya.com.au/files/beplugin/1.3a3/BaseElements.fmplugin.zip) and [Windows](http://www.goya.com.au/files/beplugin/1.3a3/BaseElements.fmx.zip).
+
+* open file function
+* optional starting folder for the select file and folder functions.
 * Zip and Unzip.
 * Add MacRoman encoding to the text functions.
-* Automatic storage and retrieval of application preferences ( like using the OS X defaults command )
-* optional starting folder for the select file and folder functions.
-* open file function
+* Modify the SQL calls to use the new SQL API on FMP 11 and later - Done.
 
 An alpha release is available now for [Mac](http://www.goya.com.au/files/beplugin/1.3a1/BaseElements.fmplugin.zip) and [Windows](http://www.goya.com.au/files/beplugin/1.3a1/BaseElements.fmx.zip).
 
@@ -60,7 +63,7 @@ An alpha release is available now for [Mac](http://www.goya.com.au/files/beplugi
 * Integrating the Karelia iMedia Browser : http://code.google.com/p/imedia/
 * CalDav integration : http://caldav.calconnect.org/implementations/librariestools.html
 
-Sponsoring or contributing to new functionality.
+## Sponsoring or contributing to new functionality.
 
 We have also considered having new functionality sponsored, so we can contract out the development of whatever functions people would like.  Either on an individual basis, or a donations type box where we say function X is going to cost $Y, please donate and once we've raised enough to make it happen we'll organise to have it coded up.
 
