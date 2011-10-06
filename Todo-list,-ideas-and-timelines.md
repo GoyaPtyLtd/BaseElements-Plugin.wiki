@@ -44,8 +44,6 @@ A alpha release of 1.3 with this new functionality can be download for [Mac](htt
 * Add MacRoman encoding to the text functions.
 * Modify the SQL calls to use the new SQL API on FMP 11 and later - Done.
 
-An alpha release is available now for [Mac](http://www.goya.com.au/files/beplugin/1.3a1/BaseElements.fmplugin.zip) and [Windows](http://www.goya.com.au/files/beplugin/1.3a1/BaseElements.fmx.zip).
-
 ## Version 1.4 - Soonish
 
 * Adapting the SQL to simpler functions like individual Select, or Create etc.
