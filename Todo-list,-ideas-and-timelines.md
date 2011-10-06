@@ -33,6 +33,7 @@ This page is to keep track of ideas for future development and plans for updates
 
 ## Version 1.3 - Next
 
+* Modify the SQL calls to use the new SQL API on FMP 11 and later - Done.
 * Add HTTPS to the url functions - Done.
 * Automatic storage and retrieval of application preferences ( like using the OS X defaults command ) Done.
 
@@ -42,7 +43,6 @@ A alpha release of 1.3 with this new functionality can be download for [Mac](htt
 * optional starting folder for the select file and folder functions.
 * Zip and Unzip.
 * Add MacRoman encoding to the text functions.
-* Modify the SQL calls to use the new SQL API on FMP 11 and later - Done.
 
 ## Version 1.4 - Soonish
 
