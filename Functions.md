@@ -444,7 +444,7 @@ Result : an empty string on success or an OS level error code on failure.
 
 ## BE_Version
 
-The he plugin version number as text. For example: "1.1.3".
+The plugin version number as text. For example: "1.1.3".
 
 Version : 1.0  
 Result : The version text.  
@@ -454,7 +454,7 @@ Result : The version text.
 The text of the plugin number, formatted as an 8 digit number.
 
 Version : 1.0  
-Result : The version number.  
+Result : The version number, like 00010712
 
 ## BE_WriteTextToFile ( path; text {; append} )
 
