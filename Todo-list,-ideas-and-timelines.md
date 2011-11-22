@@ -61,6 +61,7 @@ A alpha release of 1.3 with this new functionality can be download for [Mac](htt
 * Dialogs. Progress, icons, fields, ??
 * Integrating the Karelia iMedia Browser : http://code.google.com/p/imedia/
 * CalDav integration : http://caldav.calconnect.org/implementations/librariestools.html
+* conversion of xsl into xslt for import into FileMaker 
 
 ## Sponsoring or contributing to new functionality.
 
