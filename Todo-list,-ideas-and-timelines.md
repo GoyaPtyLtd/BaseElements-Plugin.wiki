@@ -44,7 +44,7 @@ This page is to keep track of ideas for future development and plans for updates
 * Added more error functions.
 * Base64 encoding and decoding
 
-A beta release of 1.3 with this new functionality can be download for [Mac](http://www.goya.com.au/files/beplugin/1.3a5/BaseElements.fmplugin.zip) and [Windows](http://www.goya.com.au/files/beplugin/1.3a5/BaseElements.fmx.zip).
+A beta release of 1.3 with this new functionality can be download for [Mac](http://www.goya.com.au/files/beplugin/1.3b1/BaseElements.fmplugin.zip) and [Windows](http://www.goya.com.au/files/beplugin/1.3b1/BaseElements.fmx.zip).
 
 ## Version 1.4 - Next
 
