@@ -31,7 +31,7 @@ This page is to keep track of ideas for future development and plans for updates
 * Add options for the ListFiles to also do folders.
 * Modify the Copy function to also work with folders.
 
-## Version 1.3 - Next
+## Version 1.3 - Beta Version available
 
 * Modify the SQL calls to use the new SQL API on FMP 11 and later.
 * Add HTTPS to the url functions.
