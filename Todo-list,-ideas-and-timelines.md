@@ -33,32 +33,32 @@ This page is to keep track of ideas for future development and plans for updates
 
 ## Version 1.3 - Next
 
-* Modify the SQL calls to use the new SQL API on FMP 11 and later - Done.
-* Add HTTPS to the url functions - Done.
-* Automatic storage and retrieval of application preferences ( like using the OS X defaults command ) Done.
-* HTTP Post - Done
-* open file function - Done
-* Zip and Unzip. - Done
-* optional starting folder for the select file and folder functions. - Done
-
-A alpha release of 1.3 with this new functionality can be download for [Mac](http://www.goya.com.au/files/beplugin/1.3a5/BaseElements.fmplugin.zip) and [Windows](http://www.goya.com.au/files/beplugin/1.3a5/BaseElements.fmx.zip).
-
-* Add MacRoman encoding to the text functions.
+* Modify the SQL calls to use the new SQL API on FMP 11 and later.
+* Add HTTPS to the url functions.
+* Automatic storage and retrieval of application preferences ( like using the OS X defaults command ).
+* HTTP POST
+* open file function
+* Zip and Unzip.
+* optional starting folder for the select file and folder functions.
+* Added optional encoding to allow other text formats
+* Added more error functions.
 * Base64 encoding and decoding
 
-## Version 1.4 - Soonish
+A beta release of 1.3 with this new functionality can be download for [Mac](http://www.goya.com.au/files/beplugin/1.3a5/BaseElements.fmplugin.zip) and [Windows](http://www.goya.com.au/files/beplugin/1.3a5/BaseElements.fmx.zip).
+
+## Version 1.4 - Next
 
 * Adapting the SQL to simpler functions like individual Select, or Create etc.
-* ??
+* Progress dialogs.
+* Read and write to Excel files ( see http://www.libxl.com/home.html )
 
 ## Future and ideas
 
-* iconv functions for converting different text encodings.
 * SMTP?  Any ideas for libraries to use for this?
 * IMAP?  Ability to add mails to folders or monitor folders would be handy.
 * PDF. Optimize file size, join 2 files. 
-* Files. Get file size, File Open.
-* Dialogs. Progress, icons, fields, ??
+* Files. Get file size.
+* Dialogs. icons, fields, ??
 * Integrating the Karelia iMedia Browser : http://code.google.com/p/imedia/
 * CalDav integration : http://caldav.calconnect.org/implementations/librariestools.html
 * conversion of xsl into xslt for import into FileMaker 
