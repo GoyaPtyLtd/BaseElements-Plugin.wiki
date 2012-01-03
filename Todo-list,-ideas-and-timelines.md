@@ -50,6 +50,7 @@ A beta release of 1.3 with this new functionality can be download for [Mac](http
 
 * Adapting the SQL to simpler functions like individual Select, or Create etc.
 * Progress dialogs.
+* Authentication for the HTTP Post functions.
 * Read and write to Excel files ( see http://www.libxl.com/home.html )
 
 ## Future and ideas
