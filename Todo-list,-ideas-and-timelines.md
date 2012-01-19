@@ -48,6 +48,7 @@ A beta release of 1.3 with this new functionality can be download for [Mac](http
 
 ## Version 1.4 - Next
 
+* Modify the Shell command operation to not show the window on Windows.
 * Adapting the SQL to simpler functions like individual Select, or Create etc.
 * Progress dialogs.
 * Authentication for the HTTP Post functions.
