@@ -31,7 +31,7 @@ This page is to keep track of ideas for future development and plans for updates
 * Add options for the ListFiles to also do folders.
 * Modify the Copy function to also work with folders.
 
-## Version 1.3 - Beta Version available
+## Version 1.3 - Complete.
 
 * Modify the SQL calls to use the new SQL API on FMP 11 and later.
 * Add HTTPS to the url functions.
@@ -43,8 +43,6 @@ This page is to keep track of ideas for future development and plans for updates
 * Added optional encoding to allow other text formats
 * Added more error functions.
 * Base64 encoding and decoding
-
-A beta release of 1.3 with this new functionality can be download for [Mac](http://www.goya.com.au/files/beplugin/1.3b1/BaseElements.fmplugin.zip) and [Windows](http://www.goya.com.au/files/beplugin/1.3b1/BaseElements.fmx.zip).
 
 ## Version 1.4 - Next
 
