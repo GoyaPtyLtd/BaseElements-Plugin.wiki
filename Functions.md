@@ -291,7 +291,7 @@ Result : returns a list of TOs with the following values separated by tabs :
 	file name  
 	schema modification count   
 
-## BE_FileMakerSQL ( sqlStatement {; columnSeparator; rowSeparator } )
+## BE_FileMakerSQL ( sqlStatement {; columnSeparator; rowSeparator ; database } )
 
 Perfomrs SQL commands on the tables inside FileMaker.
 
@@ -300,6 +300,7 @@ Parameters :
 sqlStatement : the command to perform.  
 columnSeparator ( optional ) : the column separator for the output data - single characters only.  
 rowSeparator ( optional ) : the row separator for the output data - single characters only.  
+database ( optional, introduced in 1.3 ) : allows you to specify an open database other than the current one.  
 
 Result : ???  
 
