@@ -224,12 +224,12 @@ Result : A number corresponding to which button is pressed : 1= defaultButton, 2
 
 ## BE_ExecuteScript ( scriptName {; fileName; parameter } )
 
-Performs the script in the current file ( if no fileName provided, or in fileName if available ).
+Performs the script in the current file ( if no fileName provided, or in fileName if available ).  Scripts are run when the current script queue is empty, so you can't have a calculation within a script, call a script and have it start immediately, it will run at the completion of the current script.  Script results are not set and cannot be returned.
 
 Version : 1.2  
 Parameters :  
 scriptName : the name of the script to perform.  
-fileName ( optional ) : a filename to locate the script.  Defaults to the current file if not supplied.  
+fileName ( optional ) : a filename to locate the script.  Defaults to the current file if not supplied.  Be aware, there is an issue in the plugin API where filenames can only have a single "." in their name.  Files with more than one will return an error 100 - File is missing.  
 parameter ( optional ) : the parameter to pass to the script called.   
 
 Result : ???  
