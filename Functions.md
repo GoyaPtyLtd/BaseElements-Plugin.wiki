@@ -574,7 +574,7 @@ Writes the contents specified in _text_ to the file at the _path_.  Using the op
 
 Version : 1.0  
 Parameters :  
-path : a system file path. (for example, "/Users/johndoe/Documents/helloworld.txt" on OS X) 
+path : a system file path. (for example, "/Users/johndoe/Documents/helloworld.txt" on OS X)  
 text : the contents to write to the file.  
 append ( optional ) : True or False - True will append to the file, False or no parameter will either write over an existing file or set the contents of a new file.  
 
