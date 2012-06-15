@@ -570,11 +570,11 @@ Result : The version number, like 00010712
 
 ## BE_WriteTextToFile ( path; text {; append} )
 
-Writes the contents specified in _text_ to the file at the _path_.  Using the optional _append_ parameter you can choose to either write a new file ( or overwrite an existing one ), or to append the text to the end of the file.
+Writes the contents specified in _text_ to the file at the _path_.  Using the optional _append_ parameter you can choose to either write a new file ( or overwrite an existing one ), or to append the text to the end of the file. Produces UTF-8, no BOM
 
 Version : 1.0  
 Parameters :  
-path : a system file path.  
+path : a system file path. (for example, "/Users/johndoe/Documents/helloworld.txt" on OS X) 
 text : the contents to write to the file.  
 append ( optional ) : True or False - True will append to the file, False or no parameter will either write over an existing file or set the contents of a new file.  
 
