@@ -267,7 +267,7 @@ Result : True ( 1 ) if the file exists, False ( 0 ) if the path doesn't correspo
 
 ## BE_FileMaker_Fields
 
-Returns a list of the fields in open files.
+Returns a list of the fields in the current open file.
 
 Version : 1.1  
 Result :  returns a list of fields with the following values separated by tabs :  
@@ -281,7 +281,7 @@ Result :  returns a list of fields with the following values separated by tabs :
 
 ## BE_FileMaker_Tables
 
-Returns a list of the Tables in open files.
+Returns a list of the Tables in the current open file.
 
 Version : 1.1  
 Result : returns a list of TOs with the following values separated by tabs :  
@@ -293,7 +293,7 @@ Result : returns a list of TOs with the following values separated by tabs :
 
 ## BE_FileMakerSQL ( sqlStatement {; columnSeparator; rowSeparator ; database } )
 
-Perfomrs SQL commands on the tables inside FileMaker.
+Performs SQL commands on the tables inside FileMaker.
 
 Version : 1.2  
 Parameters :  
