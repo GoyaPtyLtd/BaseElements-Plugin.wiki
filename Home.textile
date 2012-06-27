@@ -48,6 +48,6 @@ As at version 1.2, the plugin will work Mac ( PPC and Intel ) and Windows.  It's
 
 <strong>Support</strong>
 
-As the source is freely available and the plugin is also free, we don't provide direct support for the plugin when used in your own projects, except via the github wiki and issues pages.  We can provide paid implementation or support as required, please <a href="/contact">contact</a> us for more details.
+As the source is freely available and the plugin is also free, we don't provide direct support for the plugin when used in your own projects, except via the github wiki and issues pages.  We can provide paid implementation or support as required, please <a href="http://www.goya.com.au/contact">contact</a> us for more details.
 
 If you're having a plugin related issue with one of our products, there are specific product related support pages for both <a href="http://baseelements.goya.com.au/">BaseElements</a> and <a href="http://refreshfm.goya.com.au/">RefreshFM</a>. 
