@@ -44,25 +44,29 @@ This page is to keep track of ideas for future development and plans for updates
 * Added more error functions.
 * Base64 encoding and decoding
 
-## Version 1.4 - Next
+## Version 2.0 - In Development
 
 * Modify the Shell command operation to not show the window on Windows.
-* Adapting the SQL to simpler functions like individual Select, or Create etc.
-* Progress dialogs.
 * Authentication for the HTTP Post functions.
-* Read and write to Excel files ( see http://www.libxl.com/home.html )
+* Add HTTP Delete
+* Get File Size
+* XML File Optimiser
 
 ## Future and ideas
 
+* Adapting the SQL to simpler functions like individual Select, or Create etc.
+* Progress dialogs.
+
 * SMTP?  Any ideas for libraries to use for this?
 * IMAP?  Ability to add mails to folders or monitor folders would be handy.
-* PDF. Optimize file size, join 2 files. 
+* PDF. Optimize file size, join 2 files. https://github.com/joshcarr/Apple-Quartz-Filters
 * Files. Get file size.
 * Dialogs. icons, fields, ??
 * Integrating the Karelia iMedia Browser : http://code.google.com/p/imedia/
 * CalDav integration : http://caldav.calconnect.org/implementations/librariestools.html
 * conversion of xsl into xslt for import into FileMaker 
 * conversion of barcodes inside images using http://zbar.sourceforge.net/
+* Read and write to Excel files ( see http://www.libxl.com/home.html )
 
 ## Sponsoring or contributing to new functionality.
 
