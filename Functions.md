@@ -1,4 +1,3 @@
-
 ## Functions by Type
 
 **Dialogs**
@@ -521,7 +520,7 @@ path : a system file path.
 
 Result : content of the file if it exists, ? for an invalid path or a system level error code for a failure to read the file.  
 
-## <a name="BE_SaveURLToFIle">BE_SaveURLToFIle</a> ( url; path {; username ; password } )
+## <a name="BE_SaveURLToFile">BE_SaveURLToFile</a> ( url; path {; username ; password } )
 
 Does a http GET function and writes the result to disk.  This uses the curl library so output will be similar to that.
 
