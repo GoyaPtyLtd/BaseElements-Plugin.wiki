@@ -587,7 +587,7 @@ Sets the text encoding format for any function that writes or reads text on disk
 
 Version : 1.3  
 Parameters :  
-text ( optional ) : the encoding format to use.  By leaving this parameter off, or setting it to "" you reset the encoding to it's default ( UTF-8 ).  
+text ( optional ) : the encoding format to use.  By leaving this parameter off, or setting it to "" you reset the encoding to its default ( UTF-8 ).  
 
 Result : 0 for success.  
 
@@ -663,7 +663,7 @@ Result : the text content of the nodes at the xpath location.
 
 ## <a name="BE_Zip">BE_Zip</a> ( file )
 
-Compresses the file found at the path _file_.  The zip file is put into the zame folder as _file_ and has the .zip extension appended to the filename.  This will overwrite an existing file if it exists with that name already.
+Compresses the file found at the path _file_.  The zip file is put into the same folder as _file_ and has the .zip extension appended to the filename.  This will overwrite an existing file if it exists with that name already.
 
 Version : 1.3  
 Parameters :  
