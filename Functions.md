@@ -476,7 +476,7 @@ The functions are type constants for use with the BE_MessageDigest function.  Th
 
 ## <a name="BE_MoveFile">BE_MoveFile</a> ( from; to )
 
-Moves the file specified in the _from_ parameter, to the location in the _to_ parameter.
+Moves the file specified in the _from_ parameter, to the location in the _to_ parameter.  Note : on Mac OS X, the Move operation only works if the source and Destination are on the same volume.  To move files across volumes, use a Copy and then Delete the original. 
 
 Version : 1.1   
 Parameters :  
