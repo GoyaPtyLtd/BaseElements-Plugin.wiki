@@ -58,9 +58,9 @@ This page is to keep track of ideas for future development and plans for updates
 
 ## Version 3.0 - Next
 
-Progress dialog.
-XQuery Support.
-SMTP?
+*Progress dialog.
+*XQuery Support.
+*SMTP?
 
 ## Future and ideas
 
