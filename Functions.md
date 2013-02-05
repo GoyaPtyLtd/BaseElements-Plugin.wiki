@@ -28,6 +28,8 @@
 
 * [BE_FileExists](#BE_FileExists)
 
+* [BE_FileSize](#BE_FileSize)
+
 * [BE_ListFilesInFolder](#BE_ListFilesInFolder)
 
 * [BE_MoveFile](#BE_MoveFile)
@@ -53,6 +55,8 @@
 
 * [BE_ApplyXSLTInMemory](#BE_ApplyXSLTInMemory)
 
+* [BE_StripXMLNodes](#BE_StripXMLNodes)
+
 * [BE_XPath](#BE_XPath)
 
 * [BE_XPathAll](#BE_XPathAll)
@@ -60,8 +64,9 @@
 
 **FileMaker**
 
-* [BE_FileMaker_Fields](#BE_FileMaker_Fields)
-* [BE_FileMaker_Tables](#BE_FileMaker_Tables)
+* [BE_FileMaker_Fields](#BE_FileMaker_Fields)  **Deprecated**
+
+* [BE_FileMaker_Tables](#BE_FileMaker_Tables)  **Deprecated**
 
 
 **URLs**
@@ -72,13 +77,19 @@
 
 * [BE_OpenURL](#BE_OpenURL)
 
+* [BE_HTTP_DELETE](#BE_HTTP_DELETE)
+
 * [BE_HTTP_POST](#BE_HTTP_POST)
+
+* [BE_HTTP_PUT](#BE_HTTP_PUT)
 
 * [BE_HTTP_Response_Code](#BE_HTTP_Response_Code)
 
 * [BE_HTTP_Response_Headers](#BE_HTTP_Response_Headers)
 
 * [BE_HTTP_Set_Custom_Header](#BE_HTTP_Set_Custom_Header)
+
+* [BE_HTTP_Set_Proxy](#BE_HTTP_Set_Proxy)
 
 * [BE_SaveURLToFile](#BE_SaveURLToFile)
 
@@ -96,12 +107,23 @@
 
 * [BE_Base64_Encode](#BE_Base64_Encode)
 
+* [BE_Base64_URL_Encode](#BE_Base64_URL_Encode)
+
 
 **Zip**
 
 * [BE_Unzip](#BE_Unzip)
 
 * [BE_Zip](#BE_Zip)
+
+
+**Time**
+
+* [BE_CurrentTimeMilliseconds](#BE_CurrentTimeMilliseconds)
+
+* [BE_TimeZoneOffset](#BE_TimeZoneOffset)
+
+* [BE_UTCMilliseconds](#BE_UTCMilliseconds)
 
 
 **Errors**
@@ -115,7 +137,9 @@
 
 * [BE_ExecuteScript](#BE_ExecuteScript)
 
-* [BE_ExecuteShellCommand](#BE_ExecuteShellCommand)
+* [BE_ExecuteShellCommand](#BE_ExecuteShellCommand)  **Deprecated**
+
+* [BE_ExecuteSystemCommand](#BE_ExecuteSystemCommand)
 
 * [BE_ExtractScriptVariables](#BE_ExtractScriptVariables)
 
@@ -207,6 +231,16 @@ data : the data to encode.
 
 Result : You can either encode plain text or binary files.  If you're encoding a binary file, first insert it into a container field using the FileMaker script step "Insert File", and pass the contents of the field to this function.  Text encoding can come from any other source.
 
+## <a name="BE_Base64_URL_Encode">BE_Base64_URL_Encode</a> ( data )
+
+Encodes _data_ as Base64 values with url safe encoding.  URL safe encoding gives output that is consistent with other online tools such as php.
+
+Version : 2.0
+Parameters :  
+data : the data to encode.  
+
+Result : You can either encode plain text or binary files.  If you're encoding a binary file, first insert it into a container field using the FileMaker script step "Insert File", and pass the contents of the field to this function.  Text encoding can come from any other source.
+
 ## <a name="BE_CancelButton">BE_CancelButton</a>
 
 Returns true when the user clicks the cancelButton option of the BE_DisplayDialog function.
@@ -243,7 +277,7 @@ This function does not behave the same as /bin/cp.
 
 Important to note that the 'to' path needs to end with the desired name of the file.
 
-eg. BE_CopyFile ( /Users/username/Desktop/fileA.fp7; /Users/username/path/to/file/fileA_copy.fp7 )
+eg. BE_CopyFile ( "/Users/username/Desktop/fileA.fp7"; "/Users/username/path/to/file/fileA_copy.fp7" )
 
 ## <a name="BE_CreateFolder">BE_CreateFolder</a> ( path )
 
@@ -254,6 +288,13 @@ Parameters :
 path : a system file path.  
 
 Result : 0 for success, or an OS error number for failure, eg : 2 if the folder was not created successfully (usually because the path is invalid).  
+
+## <a name="BE_CurrentTimeMilliseconds">BE_CurrentTimeMilliseconds</a>
+
+Returns the current time as number of milliseconds.  Effectively the same as GetAsNumber ( Get ( CurrentTimestamp ) ).
+Version : 2.0  
+
+Result : The current time as number of milliseconds.  
 
 ## <a name="BE_DeleteFile">BE_DeleteFile</a> ( path )
 
@@ -293,14 +334,29 @@ Result : ???
 
 ## <a name="BE_ExecuteShellCommand">BE_ExecuteShellCommand</a> ( command {; waitForResponse } )
 
+**Deprecated - this function still exists and will work, but no longer appears in the function list.  Please use BE_ExecuteSystemCommand instead.**
+
 Performs a command line script of the _command_ parameter.  Essentially the same as using Terminal on the Mac, or CMD.exe on Windows.
 
-Version : 1.1  ( Modified in version 1.2 to include an optional waitForResponse parameter. )  
+Version : 1.1 
+Version : 1.2 : Modified to include an optional waitForResponse parameter.
+Version : 2.0 : Deprecated.
 Parameters :  
 command : the content of the command to run.  
 waitForResponse ( optional ) : If True will wait for the command to complete.  If false will return to FileMaker immediatly regardless of the result.  
 
 Result : the result of the command, if any.  
+
+## <a name="BE_ExecuteSystemCommand">BE_ExecuteSystemCommand</a> ( command {; timeout } )
+
+Performs a command line script of the _command_ parameter.  Essentially the same as using Terminal on the Mac, or CMD.exe on Windows.
+
+Version : 2.0
+Parameters :  
+command : the content of the command to run.  
+timeout ( optional ) : A value, in milliseconds that the plugin should wait for a result before returning.  Using a value of -1 will wait forever, until the command finishes.  A value of 0 will return to FileMaker immediatly, and any other value will wait a maximum of the time in milliseconds or when the command finishes, whichever is first.  
+
+Result : the result of the command, if any.  Function calls that have a timeout of 0 will not return any values ( obviously ).
 
 ## <a name="BE_ExtractScriptVariables">BE_ExtractScriptVariables</a> ( calculation )
 
@@ -324,6 +380,8 @@ Result : True ( 1 ) if the file exists, False ( 0 ) if the path doesn't correspo
 
 ## <a name="BE_FileMaker_Fields">BE_FileMaker_Fields</a>
 
+**Deprecated - this function still exists and will work, but no longer appears in the function list.  This is now available via the internal ExecuteSQL API.**
+
 Returns a list of the fields in the current open file.
 
 Version : 1.1  
@@ -337,6 +395,8 @@ Result :  returns a list of fields with the following values separated by tabs :
 	modification count   
 
 ## <a name="BE_FileMaker_Tables">BE_FileMaker_Tables</a>
+
+**Deprecated - this function still exists and will work, but no longer appears in the function list.  This is now available via the internal ExecuteSQL API.**
 
 Returns a list of the Tables in the current open file.
 
@@ -361,6 +421,15 @@ database ( optional, introduced in 1.3 ) : allows you to specify an open databas
 
 Result : ???  
 
+## <a name="BE_FileSize">BE_FileSize</a> ( path )
+
+Returns the number of bytes in the file at _path_.
+
+Version : 2.0  
+Parameters :  
+path : the path to the file.  
+Result : returns a number corresponding to the number of bytes in the file.
+
 ## <a name="BE_FileType_All">BE_FileType_All</a>
 ## <a name="BE_FileType_File">BE_FileType_File</a>
 ## <a name="BE_FileType_Folder">BE_FileType_Folder</a>
@@ -368,6 +437,25 @@ Result : ???
 Version : 1.2
 
 The functions are type constants for use with the BE_ListFilesInFolder function.  This allows you to specify types by name instead of number.
+
+## <a name="BE_GetLastDDLError">BE_GetLastDDLError</a>
+
+Returns the last DDL error generated by the plugin.
+
+Version : 2.0 
+Result : DDL errors are errors when using the ALTER TABLE, CREATE INDEX or DROP INDEX functions in the FileMaker SQL engine.  In this case only when using BE_FileMakerSQL and these SQL commands.  
+
+## <a name="BE_GetLastError">BE_GetLastError</a>
+
+Returns the last error generated by the plugin.  Each of the libraries we use have their own error codes. Not currently applicable in all situtations.
+
+In the case of the http functions we're using the curl libraries. You can try looking here : http://curl.haxx.se/libcurl/c/libcurl-errors.html
+
+Version : 1.2  
+Version : 2.0 : changed the way this works so that successive calls to the BE_GetLastError function don't reset the value that is returned, it's only reset when performing any other function call.
+
+Result : the code or text of the last error generated by a function call.  
+
 
 ## <a name="BE_GetPreference">BE_GetPreference</a> ( key {; domain} )
 
@@ -385,15 +473,6 @@ You can override the domain to specify a different file name on the mac, or a di
 
 Result : the value found at the domain, stored against the key.  Returns blank if the key or the domain does not exist, or "?" if there are any other errors.
 
-## <a name="BE_GetLastError">BE_GetLastError</a>
-
-Returns the last error generated by the plugin.  Each of the libraries we use have their own error codes. Not currently applicable in all situtations.
-
-In the case of the http functions we're using the curl libraries. You can try looking here : http://curl.haxx.se/libcurl/c/libcurl-errors.html
-
-Version : 1.2  
-Result : the code or text of the last error generated by a function call.  
-
 ## <a name="BE_GetURL">BE_GetURL</a> ( url {; filename ; username ; password } )
 
 Does a http GET function and returns the results.  This uses the curl library so output will be similar to that.
@@ -405,16 +484,44 @@ filename ( optional ) : Required if you're saving the contents of the url ( i.e.
 username ( optional ) : The username if the url requires authentication.  
 password ( optional ) : The password if the url requires authentication.  
 
-Result : ???  
+Result : The result values from the url. 
 
-## <a name="BE_HTTP_POST">BE_HTTP_POST</a> ( url; parameters )
+## <a name="BE_HTTP_DELETE">BE_HTTP_DELETE</a> ( url {; username ; password } )
+
+Does a http DELETE function and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the DELETE is complete.
+
+Version : 2.0  
+Parameters :  
+url : the url to retrieve.  
+username ( optional ) : username for basic HTTP authentication.  
+password ( optional ) : password for basic HTTP authentication.  
+
+Result : Returns the value that the url returns.  Other returned values are in the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions and error codes are in the _BE_GetLastError_ function.
+
+## <a name="BE_HTTP_POST">BE_HTTP_POST</a> ( url; parameters {; username ; password } )
 
 Does a http POST function and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the POST is complete.
 
 Version : 1.3  
+Version : 2.0 : Added option username and password parameters. 
 Parameters :  
 url : the url to retrieve.  
 parameters : The values to send to the url.  This is a text string, which is a list of all of the parameters to send in name value pair format.  Put an "=" between the name and value, and an ampersand "&" between each pair.  
+username ( optional ) : username for basic HTTP authentication.  
+password ( optional ) : password for basic HTTP authentication.  
+
+Result : Returns the value that the url returns.  Other returned values are in the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions and error codes are in the _BE_GetLastError_ function.
+
+## <a name="BE_HTTP_PUT">BE_HTTP_PUT</a> ( url ; path {; username ; password } )
+
+Does a http PUT function and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the PUT is complete.
+
+Version : 2.0
+Parameters :  
+url : the url to retrieve.  
+path : The values to send to the url.
+username ( optional ) : username for basic HTTP authentication.  
+password ( optional ) : password for basic HTTP authentication.  
 
 Result : Returns the value that the url returns.  Other returned values are in the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions and error codes are in the _BE_GetLastError_ function.
 
@@ -442,6 +549,19 @@ Version : 1.3
 Parameters :  
 header : the name of the header to set.  
 value : the value to set it to.  
+
+Result : Returns an error code if possible, and 0 ( for no error ) on success.  Other errors are logged and can be retrieved with BE_GetLastError.
+
+## <a name="BE_HTTP_Set_Proxy">BE_HTTP_Set_Proxy</a> ( proxy {; port ; username ; password } )
+
+Used for setting the proxy values values before other HTTP operations.
+
+Version : 2.0  
+Parameters :  
+proxy : the proxy url details.  
+port ( optional ) : port number to use ( defaults to port 80 ).  
+username ( optional ) : username for basic HTTP authentication.  
+password ( optional ) : password for basic HTTP authentication.  
 
 Result : Returns an error code if possible, and 0 ( for no error ) on success.  Other errors are logged and can be retrieved with BE_GetLastError.
 
@@ -535,13 +655,15 @@ password ( optional ) : The password if the url requires authentication.
 
 Result : the code or text or the last error generated by the function call.  
 
-## <a name="BE_SelectFile">BE_SelectFile</a> ( prompt )
+## <a name="BE_SelectFile">BE_SelectFile</a> ( prompt {; inFolder } )
 
 Displays the standard OS select file dialog.  Changes the title of the dialog to the _prompt_ specified.
 
 Version : 1.0  
+Version : 2.0 : Added the optional inFolder parameter.
 Parameters :  
 prompt : the text to display in the dialog.  
+inFolder ( optional ) : The folder to start in when opening the dialog.  Defaults to the last used folder.  
 
 Result : the path to the file selected, or an empty string if the user cancels.  
 
@@ -550,8 +672,10 @@ Result : the path to the file selected, or an empty string if the user cancels.
 Displays the standard OS select folder dialog which doesn't allow you to choose a file, only a folder.  Changes the title of the dialog to the _prompt_ specified.
 
 Version : 1.0  
+Version : 2.0 : Added the optional inFolder parameter.
 Parameters :  
 prompt : the text to display in the dialog.  
+inFolder ( optional ) : The folder to start in when opening the dialog.  Defaults to the last used folder.  
 
 Result : the path to the folder selected, or an empty string if the user cancels.  
 
@@ -603,6 +727,26 @@ path : a system file path.
 
 Result : an empty string on success or an OS level error code on failure.  
 
+## <a name="BE_StripXMLNodes">BE_StripXMLNodes</a> ( inputPath ; outputPath ; nodeNames ) 
+
+Removes XML nodes from the file.  This can be used to reduce the size of XML files by quickly removing unwanted tags before processing.  You can choose which nodes to remove and it locates and removes them anywhere within the document structure.
+
+Version : 2.0
+Parameters :  
+inputPath : a system file path of the file to begin with.  
+outputPath : where the output data will be written to.  
+nodeNames : a space separated list of node names to remove from the input file.  
+
+Result : 0 on success.  Error values can be retrieved with BE_GetLastError.
+
+## <a name="BE_TimeZoneOffset">BE_TimeZoneOffset</a>
+
+Returns the difference ( in minutes ) between UTC and local time.
+
+Version : 2.0  
+
+Result : a number, correspoding to the difference between UTC and local time.  
+
 ## <a name="BE_Unzip">BE_Unzip</a> ( archive )
 
 Unzips the archive file found at the path _archive_.  The unzipped file(s) are put into the same location as the zip file itself.
@@ -611,7 +755,14 @@ Version : 1.3
 Parameters :  
 archive : a system file path.  
 
-Result : 0 on success or an OS level error code on failure.  
+Result : 0 on success.  Error values can be retrieved with BE_GetLastError.
+
+## <a name="BE_UTCMilliseconds">BE_UTCMilliseconds</a>
+
+Returns UTC time as number of milliseconds.
+Version : 2.0  
+
+Result : The current UTC time as number of milliseconds.  
 
 ## <a name="BE_Version">BE_Version</a>
 
