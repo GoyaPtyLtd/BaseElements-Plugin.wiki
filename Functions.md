@@ -42,11 +42,11 @@
 
 * [BE_SelectFolder](#BE_SelectFolder)
 
+* [BE_SetTextEncoding](#BE_SetTextEncoding)
+
 * [BE_StripInvalidUTF16CharactersFromXMLFile](#BE_StripInvalidUTF16CharactersFromXMLFile)
 
 * [BE_WriteTextToFile](#BE_WriteTextToFile)
-
-* [BE_SetTextEncoding](#BE_SetTextEncoding)
 
 
 **XSLT**
@@ -709,7 +709,7 @@ Result : 1 if storing the preference was successful, "?" if there was an error.
 
 ## <a name="BE_SetTextEncoding">BE_SetTextEncoding</a> ( { encoding } )
 
-Sets the text encoding format for any function that writes or reads text on disk.  This is using the iconv library so the full list of encoding options can be found at http://www.gnu.org/software/libiconv/ or by typing "iconv -l" on the command line.
+Sets the text encoding format for any function that writes or reads text on disk, for example the [BE_WriteTextToFile](#BE_WriteTextToFile) function.  This is using the iconv library so the full list of encoding options can be found at http://www.gnu.org/software/libiconv/ or by typing "iconv -l" on the command line.
 
 Version : 1.3  
 Parameters :  
@@ -780,7 +780,7 @@ Result : The version number, like 00010712
 
 ## <a name="BE_WriteTextToFile">BE_WriteTextToFile</a> ( path; text {; append} )
 
-Writes the contents specified in _text_ to the file at the _path_.  Using the optional _append_ parameter you can choose to either write a new file ( or overwrite an existing one ), or to append the text to the end of the file. Produces UTF-8, no BOM
+Writes the contents specified in _text_ to the file at the _path_.  Using the optional _append_ parameter you can choose to either write a new file ( or overwrite an existing one ), or to append the text to the end of the file. Defaults to UTF-8 ( no BOM ) which can be changed using the [BE_SetTextEncoding](#BE_SetTextEncoding) function.
 
 Version : 1.0  
 Parameters :  
