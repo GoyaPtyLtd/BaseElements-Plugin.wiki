@@ -58,21 +58,21 @@ This page is to keep track of ideas for future development and plans for updates
 
 ## Version 3.0 - Next
 
-*Progress dialog.
-*XQuery Support.
-*SMTP?
+* Progress dialog.
+* XQuery Support.
+* SMTP?
 
 ## Future and ideas
 
+* Boolean operations on Lists.  So NOT, AND ( like current FilterValues ) OR, etc.
+* List Sort
+* UniqueList
 * Adapting the SQL to simpler functions like individual Select, or Create etc.
-* Progress dialogs.
-
 * IMAP?  Ability to add mails to folders or monitor folders would be handy.
 * PDF. Optimize file size, join 2 files. https://github.com/joshcarr/Apple-Quartz-Filters
 * Dialogs. icons, fields, ??
 * Integrating the Karelia iMedia Browser : http://code.google.com/p/imedia/
 * CalDav integration : http://caldav.calconnect.org/implementations/librariestools.html
-* conversion of xsl into xslt for import into FileMaker 
 * conversion of barcodes inside images using http://zbar.sourceforge.net/
 * Read and write to Excel files ( see http://www.libxl.com/home.html )
 
