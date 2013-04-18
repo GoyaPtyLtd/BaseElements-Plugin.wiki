@@ -345,6 +345,8 @@ Parameters :
 command : the content of the command to run.  
 waitForResponse ( optional ) : If True will wait for the command to complete.  If false will return to FileMaker immediatly regardless of the result.  
 
+On Windows you need to prefix your command with "cmd.exe /c".  For example "cmd.exe /c dir" will list the directory contents.  No prefix is required for Mac.
+
 Result : the result of the command, if any.  
 
 ## <a name="BE_ExecuteSystemCommand">BE_ExecuteSystemCommand</a> ( command {; timeout } )
@@ -355,6 +357,8 @@ Version : 2.0
 Parameters :  
 command : the content of the command to run.  
 timeout ( optional ) : A value, in milliseconds that the plugin should wait for a result before returning.  Using a value of -1 will wait forever, until the command finishes.  A value of 0 will return to FileMaker immediatly, and any other value will wait a maximum of the time in milliseconds or when the command finishes, whichever is first.  
+
+On Windows you need to prefix your command with "cmd.exe /c".  For example "cmd.exe /c dir" will list the directory contents.  No prefix is required for Mac.
 
 Result : the result of the command, if any.  Function calls that have a timeout of 0 will not return any values ( obviously ).
 
