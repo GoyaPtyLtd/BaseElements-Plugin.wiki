@@ -4,6 +4,10 @@
 
 * [BE_DisplayDialog](#BE_DisplayDialog)
 
+* [BE_ProgressDialog](#BE_ProgressDialog)
+
+* [BE_ProgressDialog_Update](#BE_ProgressDialog_Update)
+
 * [BE_SelectFile](#BE_SelectFile)
 
 * [BE_SelectFolder](#BE_SelectFolder)
@@ -49,11 +53,19 @@
 * [BE_WriteTextToFile](#BE_WriteTextToFile)
 
 
-**XSLT**
+**XSLT and JSON**
 
 * [BE_ApplyXSLT](#BE_ApplyXSLT)
 
 * [BE_ApplyXSLTInMemory](#BE_ApplyXSLTInMemory)
+
+* [BE_JSON_ArraySize](#BE_JSON_ArraySize)
+
+* [BE_JSON_Encode](#BE_JSON_Encode)
+
+* [BE_JSON_Error_Description](#BE_JSON_Error_Description)
+
+* [BE_JSONPath](#BE_JSONPath)
 
 * [BE_StripXMLNodes](#BE_StripXMLNodes)
 
@@ -81,7 +93,9 @@
 
 * [BE_HTTP_POST](#BE_HTTP_POST)
 
-* [BE_HTTP_PUT](#BE_HTTP_PUT)
+* [BE_HTTP_PUT_DATA](#BE_HTTP_PUT_DATA)
+
+* [BE_HTTP_PUT_FILE](#BE_HTTP_PUT_FILE)
 
 * [BE_HTTP_Response_Code](#BE_HTTP_Response_Code)
 
@@ -150,6 +164,12 @@
 * [BE_MessageDigest](#BE_MessageDigest)
 
 * [BE_StripInvalidUTF16CharactersFromXMLFile](#BE_StripInvalidUTF16CharactersFromXMLFile)
+
+* [BE_Values_FilterOut](#BE_Values_FilterOut)
+
+* [BE_Values_Sort](#BE_Values_Sort)
+
+* [BE_Values_Unique](#BE_Values_Unique)
 
 
 **Constants**
@@ -231,6 +251,13 @@ data : the data to encode.
 
 Result : You can either encode plain text or binary files.  If you're encoding a binary file, first insert it into a container field using the FileMaker script step "Insert File", and pass the contents of the field to this function.  Text encoding can come from any other source.
 
+Examples :
+
+BE_Base64_Encode ( "sometexthere" )  //just encoding plain text
+BE_Base64_Encode ( tableName::textField )  //just encoding plain text
+BE_Base64_Encode ( tableName::containerField )  //encoding the file from an "Insert File" script step. ( "Insert Image" won't work. )
+
+
 ## <a name="BE_Base64_URL_Encode">BE_Base64_URL_Encode</a> ( data )
 
 Encodes _data_ as Base64 values with url safe encoding.  URL safe encoding gives output that is consistent with other online tools such as php.
@@ -253,7 +280,10 @@ Result : True or False
 Returns a return delimited list of the formats of the content of the current clipboard.
 
 Version : 1.0  
-Result : A text list of clipboard formats  
+Result : A text list of clipboard formats, for example, copying FileMaker Script Steps on the mac will give the formats :
+
+dyn.ah62d4rv4gk8zuxnxnq
+CorePasteboardFlavorType 0x584D5353
 
 ## <a name="BE_ClipboardText">BE_ClipboardText</a> ( format )
 
@@ -261,6 +291,10 @@ Tries to convert the item on the current clipboard, designated by the _format_ p
 
 Version : 1.0  
 Result : The content of the clipboard, or empty for non-text objects.  
+
+Example :
+
+BE_ClipboardText ( "dyn.ah62d4rv4gk8zuxnxnq" ) // turns a copied FileMaker Script Step into the text XML representation.
 
 ## <a name="BE_CopyFile">BE_CopyFile</a> ( from; to )
 
@@ -277,17 +311,26 @@ This function does not behave the same as /bin/cp.
 
 Important to note that the 'to' path needs to end with the desired name of the file.
 
-eg. BE_CopyFile ( "/Users/username/Desktop/fileA.fp7"; "/Users/username/path/to/file/fileA_copy.fp7" )
+Examples :
+
+BE_CopyFile ( "/Users/username/Desktop/fileA.fp7" ; "/Users/username/path/to/file/fileA_copy.fp7" )
 
 ## <a name="BE_CreateFolder">BE_CreateFolder</a> ( path )
 
 Creates a new folder at the location _path_.  This doesn't create any subfolders required, so will only create one folder at a time.
 
-Version : 1.0  
+Version : 1.0
+Version : 2.1 : changed the folder to be recursive, so any required subfolders are also created.  
 Parameters :  
 path : a system file path.  
 
 Result : 0 for success, or an OS error number for failure, eg : 2 if the folder was not created successfully (usually because the path is invalid).  
+
+Examples :
+
+BE_CreateFolder ( "/Users/username/Desktop/myNewFolder" )
+BE_CreateFolder ( "/Users/username/Desktop/myNewFolder/anotherNewFolder" ) //Requires v2.1.0 or later.  Creates both myNewFolder and anotherNewFolder.
+
 
 ## <a name="BE_CurrentTimeMilliseconds">BE_CurrentTimeMilliseconds</a>
 
@@ -305,6 +348,12 @@ Parameters :
 path : a system file path.  
 
 Result : 0 for success, 0 if the file doesn't exist, 1 if the file to delete is locked and can't be deleted, or an OS error number for failure.
+
+Examples :
+
+BE_DeleteFile ( "/Users/username/Desktop/myNewFolder" ) //deletes a folder, if it's empty
+BE_DeleteFile ( "/Users/username/Desktop/fileA.fp7" ) //deletes a file
+
 
 ## <a name="BE_DisplayDialog">BE_DisplayDialog</a> ( title; message; defaultButton {; cancelButton; alternateButton } )
 
@@ -330,7 +379,7 @@ scriptName : the name of the script to perform.
 fileName ( optional ) : a filename to locate the script.  Defaults to the current file if not supplied.  Be aware, there is an issue in the plugin API where filenames can only have a single "." in their name.  Files with more than one will return an error 100 - File is missing.  
 parameter ( optional ) : the parameter to pass to the script called.   
 
-Result : ???  
+Result : 0 for success or ? for failure.
 
 ## <a name="BE_ExecuteShellCommand">BE_ExecuteShellCommand</a> ( command {; waitForResponse } )
 
@@ -360,7 +409,7 @@ timeout ( optional ) : A value, in milliseconds that the plugin should wait for 
 
 On Windows you need to prefix your command with "cmd.exe /c".  For example "cmd.exe /c dir" will list the directory contents.  No prefix is required for Mac.
 
-Result : the result of the command, if any.  Function calls that have a timeout of 0 will not return any values ( obviously ).
+Result : the result of the command, if any, up to the point of the timeout.  Function calls that have a timeout of 0 will not return any values ( obviously ).
 
 ## <a name="BE_ExtractScriptVariables">BE_ExtractScriptVariables</a> ( calculation )
 
@@ -516,18 +565,33 @@ password ( optional ) : password for basic HTTP authentication.
 
 Result : Returns the value that the url returns.  Other returned values are in the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions and error codes are in the _BE_GetLastError_ function.
 
-## <a name="BE_HTTP_PUT">BE_HTTP_PUT</a> ( url ; path {; username ; password } )
+## <a name="BE_HTTP_PUT_DATA">BE_HTTP_PUT_DATA</a> ( url ; data {; username ; password } )
 
-Does a http PUT function and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the PUT is complete.
+Does a http PUT function with data and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the PUT is complete.
 
-Version : 2.0
+Version : 2.1
 Parameters :  
 url : the url to retrieve.  
-path : The values to send to the url.
+data : The data to send to the url.
 username ( optional ) : username for basic HTTP authentication.  
 password ( optional ) : password for basic HTTP authentication.  
 
 Result : Returns the value that the url returns.  Other returned values are in the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions and error codes are in the _BE_GetLastError_ function.
+
+## <a name="BE_HTTP_PUT_FILE">BE_HTTP_PUT_FILE</a> ( url ; path {; username ; password } )
+
+Does a http PUT function with a referenced file and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the PUT is complete.
+
+Version : 2.0
+Version : 2.1 : Changed the name to BE_HTTP_PUT_DATA to reflect the actual use of the function parameters.
+Parameters :  
+url : the url to retrieve.  
+path : The path to the file to upload.
+username ( optional ) : username for basic HTTP authentication.  
+password ( optional ) : password for basic HTTP authentication.  
+
+Result : Returns the value that the url returns.  Other returned values are in the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions and error codes are in the _BE_GetLastError_ function.
+
 
 ## <a name="BE_HTTP_Response_Code">BE_HTTP_Response_Code</a>
 
@@ -556,6 +620,10 @@ value : the value to set it to.
 
 Result : Returns an error code if possible, and 0 ( for no error ) on success.  Other errors are logged and can be retrieved with BE_GetLastError.
 
+Example :
+
+BE_HTTP_Set_Custom_Header ( "Content-Type" ; "text/xml;charset=utf-8" ) //sets the text and charset values
+
 ## <a name="BE_HTTP_Set_Proxy">BE_HTTP_Set_Proxy</a> ( proxy {; port ; username ; password } )
 
 Used for setting the proxy values values before other HTTP operations.
@@ -568,6 +636,72 @@ username ( optional ) : username for basic HTTP authentication.
 password ( optional ) : password for basic HTTP authentication.  
 
 Result : Returns an error code if possible, and 0 ( for no error ) on success.  Other errors are logged and can be retrieved with BE_GetLastError.
+
+## <a name="BE_JSON_ArraySize">BE_JSON_ArraySize</a> ( json )
+
+Will return the number of values in a JSON array.
+
+Version : 2.1
+Parameters :  
+json : the array to count.  
+
+Result : Returns the number of values in the array, or ? for an error.  Other errors are logged and can be retrieved with BE_GetLastError.
+
+Examples :
+
+BE_JSON_ArraySize ( " [ { " & 
+BE_JSON_Encode ( "firstName" ; "John" ) & ", " & BE_JSON_Encode ( "lastName" ; "Doe" ) & " }, { " & 
+BE_JSON_Encode ( "firstName" ; "Anna" ) & ", " & BE_JSON_Encode ( "lastName" ; "Smith" ) & " }, { " & 
+BE_JSON_Encode ( "firstName" ; "Peter" ) & ", " & BE_JSON_Encode ( "lastName" ; "Jones" ) & " } ]" )
+
+
+## <a name="BE_JSON_Encode">BE_JSON_Encode</a> ( key {; value ; type } )
+
+Encodes a single value as JSON encoded text.  Doesn't do binary data or arrays.
+
+Version : 2.1
+Parameters :  
+key : the name of the key value to encode.  
+value ( optional ) : The value of the key to encode.  
+type ( optional ) : The type is determined automatically from fields, but for text that you want to force to be a different type, use this parameter.  Possible values are ( ).  
+
+Result : Returns the number of values in the array, or ? for an error.  Other errors are logged and can be retrieved with BE_GetLastError.
+
+Examples : 
+
+BE_JSON_Encode ( "employees" ) // to just encode the name, so you can use that as an object name.
+
+"{ " & BE_JSON_Encode ( "employees" ) & " [ { " & 
+BE_JSON_Encode ( "firstName" ; "John" ) & ", " & BE_JSON_Encode ( "lastName" ; "Doe" ) & " }, { " & 
+BE_JSON_Encode ( "firstName" ; "Anna" ) & ", " & BE_JSON_Encode ( "lastName" ; "Smith" ) & " }, { " & 
+BE_JSON_Encode ( "firstName" ; "Peter" ) & ", " & BE_JSON_Encode ( "lastName" ; "Jones" ) & " } ] }"
+
+
+## <a name="BE_JSON_Error_Description">BE_JSON_Error_Description</a>
+
+A text description of the last JSON error.
+
+Version : 2.1
+
+## <a name="BE_JSONPath">BE_JSONPath</a> ( json ; path )
+
+Query json structure using an XPath like syntax.
+
+Version : 2.1
+Parameters :  
+json : the json to parse.  
+path : the path to the data you want.  
+
+Result : Returns the value at path.
+
+Examples :
+
+BE_JSONPath ( $json ; "$.key" )
+BE_JSONPath ( $json ; "$.obj.key" )
+BE_JSONPath ( $json ; "$.arr[0]" )
+BE_JSONPath ( $json ; "$.obj.arr[0]" )
+BE_JSONPath ( $json ; "$.obj.arr[0].key" )
+
 
 ## <a name="BE_ListFilesInFolder">BE_ListFilesInFolder</a> ( path {; type } )
 
@@ -636,6 +770,42 @@ url : a url.
 
 Result : no result.  
 
+## <a name="BE_ProgressDialog">BE_ProgressDialog</a> ( title ; description {; maximum } )
+
+Shows either a barber pole progress dialog, or a regular start to finish progress dialog.
+
+Version : 2.1
+Parameters :  
+title : the text to appear in the dialog title.  
+description : the text to appear in the body of the dialog.  
+maximum  ( optional ) : a positive value for a regular dialog, or left out for a barber pole dialog.
+
+Barber pole dialogs are closed by calling BE_ProgressDialog_Update with a positive interger "number" parameter.  Regular dialogs are closed with any value greater than maxiumum.
+
+Result : no result.  
+
+Examples :
+
+BE_ProgressDialog ( "title" ; "description" ) //Show a barber pole dialog
+BE_ProgressDialog ( "title" ; "description" ; 9 ) //Show a progress dialog with 10 steps ( 0 through 9 )
+
+## <a name="BE_ProgressDialog_Update">BE_ProgressDialog_Update</a> ( number {; description } )
+
+Shows either a barber pole progress dialog, or a regular start to finish progress dialog.
+
+Version : 2.1
+Parameters :  
+number : the progress number.  
+description : any updates to the text that is to appear in the dialog.  
+
+Result : no result.  
+
+Examples :
+
+BE_ProgressDialog_Update ( 1 ; "description" ) //Closes a barber pole dialog
+BE_ProgressDialog ( "title" ; "description" ; $loopCount ) //Move the progress along to the next value
+BE_ProgressDialog ( "title" ; "description" ; 10 ) //Close a progress dialog that started with maxiumum 9, and had 10 steps ( 0 through 9 )
+
 ## <a name="BE_ReadTextFromFile">BE_ReadTextFromFile</a> ( path )
 
 Reads the contents of the file at _path_ as text and returns the content.
@@ -693,6 +863,9 @@ text : the text to set the clipboard to.
 format : the format code for the content.  
 
 Result : the path to the file selected, or an empty string if the user cancels.  
+
+BE_SetClipboardText ( $ScriptStepXML ; "dyn.ah62d4rv4gk8zuxnxnq" ) // turns XML text into a FileMaker Script Step ready to be pasted back into FileMaker.
+
 
 ## <a name="BE_SetPreference">BE_SetPreference</a> ( key; value {; domain} )
 
@@ -768,6 +941,48 @@ Version : 2.0
 
 Result : The current UTC time as number of milliseconds.  
 
+## <a name="BE_Values_FilterOut">BE_Values_FilterOut</a> ( textToFilter ; filterValues )
+
+Does the opposite of the FilterValues function : it takes the textToFilter parameter, and removes anything in the filterValues list and returns the remaining values.
+
+Version : 2.1
+Parameters :  
+textToFilter : The list of values to start with. 
+filterValues : The values to remove from textToFilter.  
+
+Result : Only the values in textToFilter that are not in filterValues. 
+
+Examples :
+
+BE_Values_FilterOut ( "a¶b¶c¶d" ; "b¶d" ) // Would return "a¶c"
+
+## <a name="BE_Values_Sort">BE_Values_Sort</a> ( listOfValues )
+
+Sorts a value list in alphanumeric order.
+
+Version : 2.1
+Parameters :  
+listOfValues : The list of values to sort. 
+
+Result : The sorted list. 
+
+In some situations this sort order won't be the same as the order that FileMaker would apply in a sorted field.
+
+## <a name="BE_Values_Unique">BE_Values_Unique</a> ( listOfValues )
+
+Removes duplicate values from a list.
+
+Version : 2.1
+Parameters :  
+listOfValues : The list of values to start with. 
+
+Result : The same list, but with any duplicates removed. 
+
+Examples :
+
+BE_Values_Unique ( "a¶a¶b¶b" ) // Would return "a¶b"
+
+
 ## <a name="BE_Version">BE_Version</a>
 
 The plugin version number as text. For example: "1.1.3".
@@ -805,6 +1020,10 @@ xpath : the path to the node you require.
 namespaceList ( optional ) : Namespace list. Format "prefix1=href1 prefix2=href2..." 
 
 Result : the text content of the nodes at the xpath location.  
+
+Examples :
+
+BE_XPath ( $$XML ; "/abc:checkUserResponse/abc:result/abc:accountDetails/@type" ; "abc=http://xml.m4u.com.au/2009" )
 
 ## <a name="BE_XPathAll">BE_XPathAll</a> ( xml; xpath {; namespaceList } )
 
