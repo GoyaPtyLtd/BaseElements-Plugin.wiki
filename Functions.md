@@ -254,9 +254,8 @@ Result : You can either encode plain text or binary files.  If you're encoding a
 Examples :
 
 `BE_Base64_Encode ( "sometexthere" )  //just encoding plain text`
-
-BE_Base64_Encode ( tableName::textField )  //just encoding plain text
-BE_Base64_Encode ( tableName::containerField )  //encoding the file from an "Insert File" script step. ( "Insert Image" won't work. )
+`BE_Base64_Encode ( tableName::textField )  //just encoding plain text`
+`BE_Base64_Encode ( tableName::containerField )  //encoding the file from an "Insert File" script step. ( "Insert Image" won't work. )`
 
 
 ## <a name="BE_Base64_URL_Encode">BE_Base64_URL_Encode</a> ( data )
