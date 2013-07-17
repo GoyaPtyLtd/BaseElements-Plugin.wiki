@@ -649,10 +649,10 @@ Result : Returns the number of values in the array, or ? for an error.  Other er
 
 Examples :
 
-`BE_JSON_ArraySize ( " [ { " & 
-BE_JSON_Encode ( "firstName" ; "John" ) & ", " & BE_JSON_Encode ( "lastName" ; "Doe" ) & " }, { " & 
-BE_JSON_Encode ( "firstName" ; "Anna" ) & ", " & BE_JSON_Encode ( "lastName" ; "Smith" ) & " }, { " & 
-BE_JSON_Encode ( "firstName" ; "Peter" ) & ", " & BE_JSON_Encode ( "lastName" ; "Jones" ) & " } ]" )`
+    BE_JSON_ArraySize ( " [ { " & 
+    BE_JSON_Encode ( "firstName" ; "John" ) & ", " & BE_JSON_Encode ( "lastName" ; "Doe" ) & " }, { " & 
+    BE_JSON_Encode ( "firstName" ; "Anna" ) & ", " & BE_JSON_Encode ( "lastName" ; "Smith" ) & " }, { " & 
+    BE_JSON_Encode ( "firstName" ; "Peter" ) & ", " & BE_JSON_Encode ( "lastName" ; "Jones" ) & " } ]" )
 
 
 ## <a name="BE_JSON_Encode">BE_JSON_Encode</a> ( key {; value ; type } )
@@ -669,12 +669,12 @@ Result : Returns the number of values in the array, or ? for an error.  Other er
 
 Examples : 
 
-BE_JSON_Encode ( "employees" ) // to just encode the name, so you can use that as an object name.
+`BE_JSON_Encode ( "employees" ) // to just encode the name, so you can use that as an object name.
 
-"{ " & BE_JSON_Encode ( "employees" ) & " [ { " & 
-BE_JSON_Encode ( "firstName" ; "John" ) & ", " & BE_JSON_Encode ( "lastName" ; "Doe" ) & " }, { " & 
-BE_JSON_Encode ( "firstName" ; "Anna" ) & ", " & BE_JSON_Encode ( "lastName" ; "Smith" ) & " }, { " & 
-BE_JSON_Encode ( "firstName" ; "Peter" ) & ", " & BE_JSON_Encode ( "lastName" ; "Jones" ) & " } ] }"
+`"{ " & BE_JSON_Encode ( "employees" ) & " [ { " & `
+`BE_JSON_Encode ( "firstName" ; "John" ) & ", " & BE_JSON_Encode ( "lastName" ; "Doe" ) & " }, { " & `
+`BE_JSON_Encode ( "firstName" ; "Anna" ) & ", " & BE_JSON_Encode ( "lastName" ; "Smith" ) & " }, { " & `
+`BE_JSON_Encode ( "firstName" ; "Peter" ) & ", " & BE_JSON_Encode ( "lastName" ; "Jones" ) & " } ] }"`
 
 
 ## <a name="BE_JSON_Error_Description">BE_JSON_Error_Description</a>
@@ -696,15 +696,11 @@ Result : Returns the value at path.
 
 Examples :
 
-BE_JSONPath ( $json ; "$.key" )
-
-BE_JSONPath ( $json ; "$.obj.key" )
-
-BE_JSONPath ( $json ; "$.arr[0]" )
-
-BE_JSONPath ( $json ; "$.obj.arr[0]" )
-
-BE_JSONPath ( $json ; "$.obj.arr[0].key" )
+`BE_JSONPath ( $json ; "$.key" )`
+`BE_JSONPath ( $json ; "$.obj.key" )`
+`BE_JSONPath ( $json ; "$.arr[0]" )`
+`BE_JSONPath ( $json ; "$.obj.arr[0]" )`
+`BE_JSONPath ( $json ; "$.obj.arr[0].key" )`
 
 
 ## <a name="BE_ListFilesInFolder">BE_ListFilesInFolder</a> ( path {; type } )
@@ -790,9 +786,8 @@ Result : no result.
 
 Examples :
 
-BE_ProgressDialog ( "title" ; "description" ) //Show a barber pole dialog
-
-BE_ProgressDialog ( "title" ; "description" ; 9 ) //Show a progress dialog with 10 steps ( 0 through 9 )
+`BE_ProgressDialog ( "title" ; "description" ) //Show a barber pole dialog`
+`BE_ProgressDialog ( "title" ; "description" ; 9 ) //Show a progress dialog with 10 steps ( 0 through 9 )`
 
 ## <a name="BE_ProgressDialog_Update">BE_ProgressDialog_Update</a> ( number {; description } )
 
@@ -807,11 +802,9 @@ Result : no result.
 
 Examples :
 
-BE_ProgressDialog_Update ( 1 ; "description" ) //Closes a barber pole dialog
-
-BE_ProgressDialog ( "title" ; "description" ; $loopCount ) //Move the progress along to the next value
-
-BE_ProgressDialog ( "title" ; "description" ; 10 ) //Close a progress dialog that started with maxiumum 9, and had 10 steps ( 0 through 9 )
+`BE_ProgressDialog_Update ( 1 ; "description" ) //Closes a barber pole dialog`
+`BE_ProgressDialog ( "title" ; "description" ; $loopCount ) //Move the progress along to the next value`
+`BE_ProgressDialog ( "title" ; "description" ; 10 ) //Close a progress dialog that started with maxiumum 9, and had 10 steps ( 0 through 9 )`
 
 ## <a name="BE_ReadTextFromFile">BE_ReadTextFromFile</a> ( path )
 
@@ -961,7 +954,7 @@ Result : Only the values in textToFilter that are not in filterValues.
 
 Examples :
 
-BE_Values_FilterOut ( "a¶b¶c¶d" ; "b¶d" ) // Would return "a¶c"
+`BE_Values_FilterOut ( "a¶b¶c¶d" ; "b¶d" ) // Would return "a¶c"`
 
 ## <a name="BE_Values_Sort">BE_Values_Sort</a> ( listOfValues )
 
@@ -987,7 +980,7 @@ Result : The same list, but with any duplicates removed.
 
 Examples :
 
-BE_Values_Unique ( "a¶a¶b¶b" ) // Would return "a¶b"
+`BE_Values_Unique ( "a¶a¶b¶b" ) // Would return "a¶b"`
 
 
 ## <a name="BE_Version">BE_Version</a>
@@ -1030,7 +1023,7 @@ Result : the text content of the nodes at the xpath location.
 
 Examples :
 
-BE_XPath ( $$XML ; "/abc:checkUserResponse/abc:result/abc:accountDetails/@type" ; "abc=http://xml.m4u.com.au/2009" )
+`BE_XPath ( $$XML ; "/abc:checkUserResponse/abc:result/abc:accountDetails/@type" ; "abc=http://xml.m4u.com.au/2009" )`
 
 ## <a name="BE_XPathAll">BE_XPathAll</a> ( xml; xpath {; namespaceList } )
 
