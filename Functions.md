@@ -329,6 +329,7 @@ Result : 0 for success, or an OS error number for failure, eg : 2 if the folder 
 Examples :
 
 BE_CreateFolder ( "/Users/username/Desktop/myNewFolder" )
+
 BE_CreateFolder ( "/Users/username/Desktop/myNewFolder/anotherNewFolder" ) //Requires v2.1.0 or later.  Creates both myNewFolder and anotherNewFolder.
 
 
@@ -352,6 +353,7 @@ Result : 0 for success, 0 if the file doesn't exist, 1 if the file to delete is 
 Examples :
 
 BE_DeleteFile ( "/Users/username/Desktop/myNewFolder" ) //deletes a folder, if it's empty
+
 BE_DeleteFile ( "/Users/username/Desktop/fileA.fp7" ) //deletes a file
 
 
@@ -697,9 +699,13 @@ Result : Returns the value at path.
 Examples :
 
 BE_JSONPath ( $json ; "$.key" )
+
 BE_JSONPath ( $json ; "$.obj.key" )
+
 BE_JSONPath ( $json ; "$.arr[0]" )
+
 BE_JSONPath ( $json ; "$.obj.arr[0]" )
+
 BE_JSONPath ( $json ; "$.obj.arr[0].key" )
 
 
@@ -787,6 +793,7 @@ Result : no result.
 Examples :
 
 BE_ProgressDialog ( "title" ; "description" ) //Show a barber pole dialog
+
 BE_ProgressDialog ( "title" ; "description" ; 9 ) //Show a progress dialog with 10 steps ( 0 through 9 )
 
 ## <a name="BE_ProgressDialog_Update">BE_ProgressDialog_Update</a> ( number {; description } )
@@ -803,7 +810,9 @@ Result : no result.
 Examples :
 
 BE_ProgressDialog_Update ( 1 ; "description" ) //Closes a barber pole dialog
+
 BE_ProgressDialog ( "title" ; "description" ; $loopCount ) //Move the progress along to the next value
+
 BE_ProgressDialog ( "title" ; "description" ; 10 ) //Close a progress dialog that started with maxiumum 9, and had 10 steps ( 0 through 9 )
 
 ## <a name="BE_ReadTextFromFile">BE_ReadTextFromFile</a> ( path )
