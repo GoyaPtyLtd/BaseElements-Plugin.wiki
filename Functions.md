@@ -205,6 +205,7 @@ Notes about file paths : The paths used by the plugin are Operating System paths
 Returns true when the user clicks the alternateButton option of the BE_DisplayDialog function.
 
 Version : 1.0  
+
 Result : True or False  
 
 ## <a name="BE_ApplyXSLT">BE_ApplyXSLT</a> ( xmlPath; xslt; outputPath )
@@ -212,6 +213,7 @@ Result : True or False
 Applies the XSLT given by the _xslt_ parameter, to the XML file at _xmlPath_, and writes the output to _outputPath_.  
 
 Version : 1.0  
+
 Parameters :  
 xmlPath : a system file path.  
 xslt : the text content of the xslt to process with.  
@@ -224,6 +226,7 @@ Result : 0 when successful.  Otherwise will return any error text that the proce
 Applies the XSLT given by the _xslt_ parameter, to the XML given by the _xml_ parameter, and and returns the result.  
 
 Version : 1.2  
+
 Parameters :  
 xml : the xml to process.  
 xslt : the text content of the xslt to process with.  
@@ -235,6 +238,7 @@ Result : Output will be the result of the process.  Otherwise will return any er
 Decodes _text_ from Base64 into it's original value.
 
 Version : 1.3  
+
 Parameters :  
 text : the text to decode.  
 name ( optional ) : the name of the output file.
@@ -246,6 +250,7 @@ Result : by default will output plain text.  By using a name for the output you 
 Encodes _data_ as Base64 values.
 
 Version : 1.3  
+
 Parameters :  
 data : the data to encode.  
 
@@ -263,6 +268,7 @@ Examples :
 Encodes _data_ as Base64 values with url safe encoding.  URL safe encoding gives output that is consistent with other online tools such as php.
 
 Version : 2.0
+
 Parameters :  
 data : the data to encode.  
 
@@ -273,6 +279,7 @@ Result : You can either encode plain text or binary files.  If you're encoding a
 Returns true when the user clicks the cancelButton option of the BE_DisplayDialog function.
 
 Version : 1.0  
+
 Result : True or False  
 
 ## <a name="BE_ClipboardFormats">BE_ClipboardFormats</a>
@@ -280,6 +287,7 @@ Result : True or False
 Returns a return delimited list of the formats of the content of the current clipboard.
 
 Version : 1.0  
+
 Result : A text list of clipboard formats, for example, copying FileMaker Script Steps on the mac will give the formats :
 
 dyn.ah62d4rv4gk8zuxnxnq
@@ -290,6 +298,7 @@ CorePasteboardFlavorType 0x584D5353
 Tries to convert the item on the current clipboard, designated by the _format_ passed to the function.  The function will only deal with text objects, so other clipboard types are ignored.
 
 Version : 1.0  
+
 Result : The content of the clipboard, or empty for non-text objects.  
 
 Example :
@@ -301,6 +310,7 @@ Example :
 Copies the file specified in the _from_ parameter, to the location in the _to_ parameter.
 
 Version : 1.1  
+
 Parameters :  
 from : a system file path.  
 to : a system file path.  
@@ -320,7 +330,9 @@ Examples :
 Creates a new folder at the location _path_.  This doesn't create any subfolders required, so will only create one folder at a time.
 
 Version : 1.0
+
 Version : 2.1 : changed the folder to be recursive, so any required subfolders are also created.  
+
 Parameters :  
 path : a system file path.  
 
@@ -335,6 +347,7 @@ Examples :
 ## <a name="BE_CurrentTimeMilliseconds">BE_CurrentTimeMilliseconds</a>
 
 Returns the current time as number of milliseconds.  Effectively the same as GetAsNumber ( Get ( CurrentTimestamp ) ).
+
 Version : 2.0  
 
 Result : The current time as number of milliseconds.  
@@ -344,6 +357,7 @@ Result : The current time as number of milliseconds.
 Deletes the file at location _path_.  This function doesn't send files to the trash or recycle bin, so use with caution.  Files deleted are gone.
 
 Version : 1.0  
+
 Parameters :  
 path : a system file path.  
 
@@ -360,6 +374,7 @@ Examples :
 Puts up a dialog almost exactly the same as the one that you can get with the Show Custom Dialog script step, minus the fields, but with the additional option of allowing programmable button names.  Use this as a replacement for this step when calculated buttons are required.
 
 Version : 1.0  
+
 Parameters :  
 title : the dialog title.  
 message : the content of the dialog.  
@@ -374,6 +389,7 @@ Result : A number corresponding to which button is pressed : 1= defaultButton, 2
 Performs the script in the current file ( if no fileName provided, or in fileName if available ).  Scripts are run when the current script queue is empty, so you can't have a calculation within a script, call a script and have it start immediately, it will run at the completion of the current script.  Script results are not set and cannot be returned.
 
 Version : 1.2  
+
 Parameters :  
 scriptName : the name of the script to perform.  
 fileName ( optional ) : a filename to locate the script.  Defaults to the current file if not supplied.  Be aware, there is an issue in the plugin API where filenames can only have a single "." in their name.  Files with more than one will return an error 100 - File is missing.  
@@ -388,8 +404,11 @@ Result : 0 for success or ? for failure.
 Performs a command line script of the _command_ parameter.  Essentially the same as using Terminal on the Mac, or CMD.exe on Windows.
 
 Version : 1.1 
+
 Version : 1.2 : Modified to include an optional waitForResponse parameter.
+
 Version : 2.0 : Deprecated.
+
 Parameters :  
 command : the content of the command to run.  
 waitForResponse ( optional ) : If True will wait for the command to complete.  If false will return to FileMaker immediatly regardless of the result.  
@@ -403,6 +422,7 @@ Result : the result of the command, if any.
 Performs a command line script of the _command_ parameter.  Essentially the same as using Terminal on the Mac, or CMD.exe on Windows.
 
 Version : 2.0
+
 Parameters :  
 command : the content of the command to run.  
 timeout ( optional ) : A value, in milliseconds that the plugin should wait for a result before returning.  Using a value of -1 will wait forever, until the command finishes.  A value of 0 will return to FileMaker immediatly, and any other value will wait a maximum of the time in milliseconds or when the command finishes, whichever is first.  
@@ -416,6 +436,7 @@ Result : the result of the command, if any, up to the point of the timeout.  Fun
 Takes a block of text as the parameter _calculation_, and returns a paragraph delimited list of all of the variables in the text.  For example you can run this on the text of a calculation and it tells you which variables, both global and local, are in the text.
 
 Version : 1.0  
+
 Parameters :  
 calculation : a FileMaker calculation text block.  
 
@@ -426,6 +447,7 @@ Result : a list of variables in the text, if any.
 Checks if the file or folder given in the _path_ exists and returns True or False.  For folders it accepts the name of the folder (and reports existence correctly) with or without a trailing "/".
 
 Version : 1.0  
+
 Parameters :  
 path : a system file path. 
  
@@ -438,6 +460,7 @@ Result : True ( 1 ) if the file exists, False ( 0 ) if the path doesn't correspo
 Returns a list of the fields in the current open file.
 
 Version : 1.1  
+
 Result :  returns a list of fields with the following values separated by tabs :  
 	table occurrence name  
 	name  
@@ -454,6 +477,7 @@ Result :  returns a list of fields with the following values separated by tabs :
 Returns a list of the Tables in the current open file.
 
 Version : 1.1  
+
 Result : returns a list of TOs with the following values separated by tabs :  
 	table occurrence name  
 	table occurrence id  
@@ -466,6 +490,7 @@ Result : returns a list of TOs with the following values separated by tabs :
 Performs SQL commands on the tables inside FileMaker.
 
 Version : 1.2  
+
 Parameters :  
 sqlStatement : the command to perform.  
 columnSeparator ( optional ) : the column separator for the output data - single characters only.  
@@ -479,6 +504,7 @@ Result : ???
 Returns the number of bytes in the file at _path_.
 
 Version : 2.0  
+
 Parameters :  
 path : the path to the file.  
 Result : returns a number corresponding to the number of bytes in the file.
@@ -496,6 +522,7 @@ The functions are type constants for use with the BE_ListFilesInFolder function.
 Returns the last DDL error generated by the plugin.
 
 Version : 2.0 
+
 Result : DDL errors are errors when using the ALTER TABLE, CREATE INDEX or DROP INDEX functions in the FileMaker SQL engine.  In this case only when using BE_FileMakerSQL and these SQL commands.  
 
 ## <a name="BE_GetLastError">BE_GetLastError</a>
@@ -505,6 +532,7 @@ Returns the last error generated by the plugin.  Each of the libraries we use ha
 In the case of the http functions we're using the curl libraries. You can try looking here : http://curl.haxx.se/libcurl/c/libcurl-errors.html
 
 Version : 1.2  
+
 Version : 2.0 : changed the way this works so that successive calls to the BE_GetLastError function don't reset the value that is returned, it's only reset when performing any other function call.
 
 Result : the code or text of the last error generated by a function call.  
@@ -515,6 +543,7 @@ Result : the code or text of the last error generated by a function call.
 Gets the preference value stored by BE_SetPreference that has the matching key.
 
 Version : 1.3  
+
 Parameters :  
 key : the key code for the value to return.  
 domain ( optional ) : the domain value of where to locate the preference file.  If not included, it will be 
@@ -531,6 +560,7 @@ Result : the value found at the domain, stored against the key.  Returns blank i
 Does a http GET function and returns the results.  This uses the curl library so output will be similar to that.
 
 Version : 1.2  
+
 Parameters :  
 url : the url to retrieve.  
 filename ( optional ) : Required if you're saving the contents of the url ( i.e. text or a file ) into a container field.  The container field uses the name supplied here for the name of the resulting file.  
@@ -544,6 +574,7 @@ Result : The result values from the url.
 Does a http DELETE function and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the DELETE is complete.
 
 Version : 2.0  
+
 Parameters :  
 url : the url to retrieve.  
 username ( optional ) : username for basic HTTP authentication.  
@@ -556,7 +587,9 @@ Result : Returns the value that the url returns.  Other returned values are in t
 Does a http POST function and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the POST is complete.
 
 Version : 1.3  
+
 Version : 2.0 : Added option username and password parameters. 
+
 Parameters :  
 url : the url to retrieve.  
 parameters : The values to send to the url.  This is a text string, which is a list of all of the parameters to send in name value pair format.  Put an "=" between the name and value, and an ampersand "&" between each pair.  
@@ -570,6 +603,7 @@ Result : Returns the value that the url returns.  Other returned values are in t
 Does a http PUT function with data and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the PUT is complete.
 
 Version : 2.1
+
 Parameters :  
 url : the url to retrieve.  
 data : The data to send to the url.
@@ -583,7 +617,9 @@ Result : Returns the value that the url returns.  Other returned values are in t
 Does a http PUT function with a referenced file and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the PUT is complete.
 
 Version : 2.0
+
 Version : 2.1 : Changed the name to BE_HTTP_PUT_DATA to reflect the actual use of the function parameters.
+
 Parameters :  
 url : the url to retrieve.  
 path : The path to the file to upload.
@@ -614,6 +650,7 @@ Result : The complete list of response headers.
 Used for setting header values before a HTTP POST.  You can call this function multiple times before the POST to set more than one header, and call it with empty parameters to clear them out.
 
 Version : 1.3  
+
 Parameters :  
 header : the name of the header to set.  
 value : the value to set it to.  
@@ -629,6 +666,7 @@ Example :
 Used for setting the proxy values values before other HTTP operations.
 
 Version : 2.0  
+
 Parameters :  
 proxy : the proxy url details.  
 port ( optional ) : port number to use ( defaults to port 80 ).  
@@ -642,6 +680,7 @@ Result : Returns an error code if possible, and 0 ( for no error ) on success.  
 Will return the number of values in a JSON array.
 
 Version : 2.1
+
 Parameters :  
 json : the array to count.  
 
@@ -660,6 +699,7 @@ Examples :
 Encodes a single value as JSON encoded text.  Doesn't do binary data or arrays.
 
 Version : 2.1
+
 Parameters :  
 key : the name of the key value to encode.  
 value ( optional ) : The value of the key to encode.  
@@ -688,6 +728,7 @@ Version : 2.1
 Query json structure using an XPath like syntax.
 
 Version : 2.1
+
 Parameters :  
 json : the json to parse.  
 path : the path to the data you want.  
@@ -708,6 +749,7 @@ Examples :
 Lists the contents of a folder at the _path_, both files and folders.
 
 Version : 1.1  Modified in 1.2 to include the optional type parameter.  
+
 Parameters :  
 path : a system file path.  
 type ( optional ) : The type of files required, either Files, Folders or both.  Default is to files only.  Use the functions BE_FileType_All, BE_FileType_File and BE_FileType_Folder to request specific types.  
@@ -719,6 +761,7 @@ Result : a return separated list of file names.  Returns a ? if the path is inva
 Returns a hash value generated by the MD5 or SHA functions from the text given.
 
 Version : 1.2  
+
 Parameters :  
 text : the text to process.  
 type ( optional ) : The type of hashing function to use.  Default is to use SHA256.  
@@ -737,6 +780,7 @@ The functions are type constants for use with the BE_MessageDigest function.  Th
 Moves the file specified in the _from_ parameter, to the location in the _to_ parameter.  Note : on Mac OS X, the Move operation only works if the source and Destination are on the same volume.  To move files across volumes, use a Copy and then Delete the original. 
 
 Version : 1.1   
+
 Parameters :  
 from : a system file path.  
 to : a system file path.  
@@ -748,6 +792,7 @@ Result : 0 for a successful move, or an OS error number for failure.
 Returns true when the user clicks the defaultButton option of the BE_DisplayDialog function.
 
 Version : 1.0  
+
 Result : True or False  
 
 ## <a name="BE_OpenFile">BE_OpenFile</a> ( path )
@@ -755,6 +800,7 @@ Result : True or False
 Opens the file at _path_ using the default application.
 
 Version : 1.3  
+
 Parameters :  
 path : the OS level path to locate the file at.  Paths are not internal FileMaker paths.  You can get a sample of an OS path by using the SelectFile function.  
 
@@ -765,6 +811,7 @@ Result : True ( 1 ) for success False ( 0 ) for failure.
 Sends the _url_ to the users default web browser.
 
 Version : 1.1  
+
 Parameters :  
 url : a url.  
 
@@ -775,6 +822,7 @@ Result : no result.
 Shows either a barber pole progress dialog, or a regular start to finish progress dialog.
 
 Version : 2.1
+
 Parameters :  
 title : the text to appear in the dialog title.  
 description : the text to appear in the body of the dialog.  
@@ -794,6 +842,7 @@ Examples :
 Shows either a barber pole progress dialog, or a regular start to finish progress dialog.
 
 Version : 2.1
+
 Parameters :  
 number : the progress number.  
 description : any updates to the text that is to appear in the dialog.  
@@ -811,6 +860,7 @@ Examples :
 Reads the contents of the file at _path_ as text and returns the content.
 
 Version : 1.0  
+
 Parameters :  
 path : a system file path.  
 
@@ -821,6 +871,7 @@ Result : content of the file if it exists, ? for an invalid path or a system lev
 Does a http GET function and writes the result to disk.  This uses the curl library so output will be similar to that.
 
 Version : 1.2  
+
 Parameters :  
 url : the url to retrieve.  
 path : the path to write the file to.  
@@ -834,7 +885,9 @@ Result : the code or text or the last error generated by the function call.
 Displays the standard OS select file dialog.  Changes the title of the dialog to the _prompt_ specified.
 
 Version : 1.0  
+
 Version : 2.0 : Added the optional inFolder parameter.
+
 Parameters :  
 prompt : the text to display in the dialog.  
 inFolder ( optional ) : The folder to start in when opening the dialog.  Defaults to the last used folder.  
@@ -846,7 +899,9 @@ Result : the path to the file selected, or an empty string if the user cancels.
 Displays the standard OS select folder dialog which doesn't allow you to choose a file, only a folder.  Changes the title of the dialog to the _prompt_ specified.
 
 Version : 1.0  
+
 Version : 2.0 : Added the optional inFolder parameter.
+
 Parameters :  
 prompt : the text to display in the dialog.  
 inFolder ( optional ) : The folder to start in when opening the dialog.  Defaults to the last used folder.  
@@ -858,6 +913,7 @@ Result : the path to the folder selected, or an empty string if the user cancels
 Sets the clipboard to the _text_ and applies a clipboard _format_.  Clipboard formats are usually set by the application and depend on the content types.  When setting a type it's best to copy a sample and then use BE_ClipboardFormats to see what types are used.  You only need to apply a single _format_ when setting the clipboard.
 
 Version : 1.0  
+
 Parameters :  
 text : the text to set the clipboard to.  
 format : the format code for the content.  
@@ -872,6 +928,7 @@ BE_SetClipboardText ( $ScriptStepXML ; "dyn.ah62d4rv4gk8zuxnxnq" ) // turns XML 
 Sets the preference _value_ with the _key_ in the preferences file located at the _domain_.
 
 Version : 1.3  
+
 Parameters :  
 key : the key code for the value to set.  
 value : value to store.  
@@ -889,6 +946,7 @@ Result : 1 if storing the preference was successful, "?" if there was an error.
 Sets the text encoding format for any function that writes or reads text on disk, for example the [BE_WriteTextToFile](#BE_WriteTextToFile) function.  This is using the iconv library so the full list of encoding options can be found at http://www.gnu.org/software/libiconv/ or by typing "iconv -l" on the command line.
 
 Version : 1.3  
+
 Parameters :  
 text ( optional ) : the encoding format to use.  By leaving this parameter off, or setting it to "" you reset the encoding to its default ( UTF-8 ).  
 
@@ -899,6 +957,7 @@ Result : 0 for success.
 Modifies the content of the text file at _path_ and removes any Invalid UTF16 characters from the file.
 
 Version : 1.0  
+
 Parameters :  
 path : a system file path.  
 
@@ -909,6 +968,7 @@ Result : an empty string on success or an OS level error code on failure.
 Removes XML nodes from the file.  This can be used to reduce the size of XML files by quickly removing unwanted tags before processing.  You can choose which nodes to remove and it locates and removes them anywhere within the document structure.
 
 Version : 2.0
+
 Parameters :  
 inputPath : a system file path of the file to begin with.  
 outputPath : where the output data will be written to.  
@@ -929,6 +989,7 @@ Result : a number, correspoding to the difference between UTC and local time.
 Unzips the archive file found at the path _archive_.  The unzipped file(s) are put into the same location as the zip file itself.
 
 Version : 1.3  
+
 Parameters :  
 archive : a system file path.  
 
@@ -937,6 +998,7 @@ Result : 0 on success.  Error values can be retrieved with BE_GetLastError.
 ## <a name="BE_UTCMilliseconds">BE_UTCMilliseconds</a>
 
 Returns UTC time as number of milliseconds.
+
 Version : 2.0  
 
 Result : The current UTC time as number of milliseconds.  
@@ -946,6 +1008,7 @@ Result : The current UTC time as number of milliseconds.
 Does the opposite of the FilterValues function : it takes the textToFilter parameter, and removes anything in the filterValues list and returns the remaining values.
 
 Version : 2.1
+
 Parameters :  
 textToFilter : The list of values to start with. 
 filterValues : The values to remove from textToFilter.  
@@ -961,6 +1024,7 @@ Examples :
 Sorts a value list in alphanumeric order.
 
 Version : 2.1
+
 Parameters :  
 listOfValues : The list of values to sort. 
 
@@ -973,6 +1037,7 @@ In some situations this sort order won't be the same as the order that FileMaker
 Removes duplicate values from a list.
 
 Version : 2.1
+
 Parameters :  
 listOfValues : The list of values to start with. 
 
@@ -982,12 +1047,12 @@ Examples :
 
 `BE_Values_Unique ( "a¶a¶b¶b" ) // Would return "a¶b"`
 
-
 ## <a name="BE_Version">BE_Version</a>
 
 The plugin version number as text. For example: "1.1.3".
 
 Version : 1.0  
+
 Result : The version text.  
 
 ## <a name="BE_VersionAutoUpdate">BE_VersionAutoUpdate</a>
@@ -995,6 +1060,7 @@ Result : The version text.
 The text of the plugin number, formatted as an 8 digit number.
 
 Version : 1.0  
+
 Result : The version number, like 00010712
 
 ## <a name="BE_WriteTextToFile">BE_WriteTextToFile</a> ( path; text {; append} )
@@ -1002,6 +1068,7 @@ Result : The version number, like 00010712
 Writes the contents specified in _text_ to the file at the _path_.  Using the optional _append_ parameter you can choose to either write a new file ( or overwrite an existing one ), or to append the text to the end of the file. Defaults to UTF-8 ( no BOM ) which can be changed using the [BE_SetTextEncoding](#BE_SetTextEncoding) function.
 
 Version : 1.0  
+
 Parameters :  
 path : a system file path. (for example, "/Users/johndoe/Documents/helloworld.txt" on OS X)  
 text : the contents to write to the file.  
@@ -1014,6 +1081,7 @@ Result : 0 on success, ? for an invalid path and a OS error code on failures.
 This finds the first instance of a node at the path _xpath_ within the text _xml_. 
 
 Version : 1.2 
+
 Parameters :  
 xml : the XML text to use.  
 xpath : the path to the node you require.  
@@ -1030,6 +1098,7 @@ Examples :
 This finds all instances of a node at the path _xpath_ within the text _xml_. 
 
 Version : 1.2  
+
 Parameters :  
 xml : the XML text to use.  
 xpath : the path to the node you require.  
@@ -1042,6 +1111,7 @@ Result : the text content of the nodes at the xpath location.
 Compresses the file found at the path _file_.  The zip file is put into the same folder as _file_ and has the .zip extension appended to the filename.  This will overwrite an existing file if it exists with that name already.
 
 Version : 1.3  
+
 Parameters :  
 file : a system file path.  
 
