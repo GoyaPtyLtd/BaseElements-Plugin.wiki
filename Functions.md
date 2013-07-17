@@ -671,10 +671,10 @@ Examples :
 
 `BE_JSON_Encode ( "employees" ) // to just encode the name, so you can use that as an object name.
 
-`"{ " & BE_JSON_Encode ( "employees" ) & " [ { " & `
-`BE_JSON_Encode ( "firstName" ; "John" ) & ", " & BE_JSON_Encode ( "lastName" ; "Doe" ) & " }, { " & `
-`BE_JSON_Encode ( "firstName" ; "Anna" ) & ", " & BE_JSON_Encode ( "lastName" ; "Smith" ) & " }, { " & `
-`BE_JSON_Encode ( "firstName" ; "Peter" ) & ", " & BE_JSON_Encode ( "lastName" ; "Jones" ) & " } ] }"`
+    "{ " & BE_JSON_Encode ( "employees" ) & " [ { " & 
+    BE_JSON_Encode ( "firstName" ; "John" ) & ", " & BE_JSON_Encode ( "lastName" ; "Doe" ) & " }, { " & 
+    BE_JSON_Encode ( "firstName" ; "Anna" ) & ", " & BE_JSON_Encode ( "lastName" ; "Smith" ) & " }, { " & 
+    BE_JSON_Encode ( "firstName" ; "Peter" ) & ", " & BE_JSON_Encode ( "lastName" ; "Jones" ) & " } ] }"
 
 
 ## <a name="BE_JSON_Error_Description">BE_JSON_Error_Description</a>
