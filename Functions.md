@@ -663,7 +663,7 @@ Version : 2.1
 Parameters :  
 key : the name of the key value to encode.  
 value ( optional ) : The value of the key to encode.  
-type ( optional ) : The type is determined automatically from fields, but for text that you want to force to be a different type, use this parameter.  Possible values are ( ).  
+type ( optional ) : The type is determined automatically from fields, but for text that you want to force to be a different type, use this parameter.  Possible values are Boolean ( JSON True or False ), Text or Number ( JSON integer or real, but also includes FileMaker date, time or timestamp ).  Any other values will error.  
 
 Result : Returns the number of values in the array, or ? for an error.  Other errors are logged and can be retrieved with BE_GetLastError.
 
