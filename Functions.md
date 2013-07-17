@@ -294,7 +294,7 @@ Result : The content of the clipboard, or empty for non-text objects.
 
 Example :
 
-BE_ClipboardText ( "dyn.ah62d4rv4gk8zuxnxnq" ) // turns a copied FileMaker Script Step into the text XML representation.
+`BE_ClipboardText ( "dyn.ah62d4rv4gk8zuxnxnq" ) // turns a copied FileMaker Script Step into the text XML representation.`
 
 ## <a name="BE_CopyFile">BE_CopyFile</a> ( from; to )
 
@@ -313,7 +313,7 @@ Important to note that the 'to' path needs to end with the desired name of the f
 
 Examples :
 
-BE_CopyFile ( "/Users/username/Desktop/fileA.fp7" ; "/Users/username/path/to/file/fileA_copy.fp7" )
+`BE_CopyFile ( "/Users/username/Desktop/fileA.fp7" ; "/Users/username/path/to/file/fileA_copy.fp7" )`
 
 ## <a name="BE_CreateFolder">BE_CreateFolder</a> ( path )
 
@@ -328,9 +328,8 @@ Result : 0 for success, or an OS error number for failure, eg : 2 if the folder 
 
 Examples :
 
-BE_CreateFolder ( "/Users/username/Desktop/myNewFolder" )
-
-BE_CreateFolder ( "/Users/username/Desktop/myNewFolder/anotherNewFolder" ) //Requires v2.1.0 or later.  Creates both myNewFolder and anotherNewFolder.
+`BE_CreateFolder ( "/Users/username/Desktop/myNewFolder" )`
+`BE_CreateFolder ( "/Users/username/Desktop/myNewFolder/anotherNewFolder" ) //Requires v2.1.0 or later.  Creates both myNewFolder and anotherNewFolder.`
 
 
 ## <a name="BE_CurrentTimeMilliseconds">BE_CurrentTimeMilliseconds</a>
@@ -352,9 +351,8 @@ Result : 0 for success, 0 if the file doesn't exist, 1 if the file to delete is 
 
 Examples :
 
-BE_DeleteFile ( "/Users/username/Desktop/myNewFolder" ) //deletes a folder, if it's empty
-
-BE_DeleteFile ( "/Users/username/Desktop/fileA.fp7" ) //deletes a file
+`BE_DeleteFile ( "/Users/username/Desktop/myNewFolder" ) //deletes a folder, if it's empty`
+`BE_DeleteFile ( "/Users/username/Desktop/fileA.fp7" ) //deletes a file`
 
 
 ## <a name="BE_DisplayDialog">BE_DisplayDialog</a> ( title; message; defaultButton {; cancelButton; alternateButton } )
@@ -624,7 +622,7 @@ Result : Returns an error code if possible, and 0 ( for no error ) on success.  
 
 Example :
 
-BE_HTTP_Set_Custom_Header ( "Content-Type" ; "text/xml;charset=utf-8" ) //sets the text and charset values
+`BE_HTTP_Set_Custom_Header ( "Content-Type" ; "text/xml;charset=utf-8" ) //sets the text and charset values`
 
 ## <a name="BE_HTTP_Set_Proxy">BE_HTTP_Set_Proxy</a> ( proxy {; port ; username ; password } )
 
@@ -651,10 +649,10 @@ Result : Returns the number of values in the array, or ? for an error.  Other er
 
 Examples :
 
-BE_JSON_ArraySize ( " [ { " & 
+`BE_JSON_ArraySize ( " [ { " & 
 BE_JSON_Encode ( "firstName" ; "John" ) & ", " & BE_JSON_Encode ( "lastName" ; "Doe" ) & " }, { " & 
 BE_JSON_Encode ( "firstName" ; "Anna" ) & ", " & BE_JSON_Encode ( "lastName" ; "Smith" ) & " }, { " & 
-BE_JSON_Encode ( "firstName" ; "Peter" ) & ", " & BE_JSON_Encode ( "lastName" ; "Jones" ) & " } ]" )
+BE_JSON_Encode ( "firstName" ; "Peter" ) & ", " & BE_JSON_Encode ( "lastName" ; "Jones" ) & " } ]" )`
 
 
 ## <a name="BE_JSON_Encode">BE_JSON_Encode</a> ( key {; value ; type } )
