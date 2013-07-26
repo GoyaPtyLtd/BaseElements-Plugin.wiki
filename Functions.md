@@ -598,6 +598,17 @@ password ( optional ) : password for basic HTTP authentication.
 
 Result : Returns the value that the url returns.  Other returned values are in the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions and error codes are in the _BE_GetLastError_ function.
 
+Examples :
+
+    BE_HTTP_POST (
+    "http://Fictional.Server.com/PubServer/AREA260/~ws/~js/service.js/json/_call" ; 
+    "{\"method\" : \"Workgroup.projects.listActive\", \"args\" : []}" ;
+    "Administrator" ;
+    "password123"
+    )
+
+
+
 ## <a name="BE_HTTP_PUT_DATA">BE_HTTP_PUT_DATA</a> ( url ; data {; username ; password } )
 
 Does a http PUT function with data and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the PUT is complete.
