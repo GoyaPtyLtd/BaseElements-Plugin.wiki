@@ -858,7 +858,7 @@ Parameters :
 number : the progress number.  
 description : any updates to the text that is to appear in the dialog.  
 
-Result : no result.  
+Result : no result.  However, the BE_GetLastError will return 0 for a successful update and 1 when the user has clicked the Cancel button in a progress dialog.
 
 Examples :
 
