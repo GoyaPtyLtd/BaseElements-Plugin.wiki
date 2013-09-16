@@ -75,5 +75,6 @@ This page is to keep track of ideas for future development and plans for updates
 * CalDav integration : http://caldav.calconnect.org/implementations/librariestools.html
 * conversion of barcodes inside images using http://zbar.sourceforge.net/
 * Read and write to Excel files ( see http://www.libxl.com/home.html )
+* Retrieve client hostname.
 
 If you'd like to see other items added, please contacts us at http://www.goya.com.au/contact
