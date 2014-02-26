@@ -429,6 +429,8 @@ timeout ( optional ) : A value, in milliseconds that the plugin should wait for 
 
 On Windows you need to prefix your command with "cmd.exe /c".  For example "cmd.exe /c dir" will list the directory contents.  No prefix is required for Mac.
 
+On the Mac this uses the "sh" shell, which is different from the default Terminal.app shell which is "bash".  There can be syntax differences between commands using these shells, so if you find a difference between the two, first try running BE_ExecuteSystemCommand ( "/bin/bash -c \"commandhere\"" ) to see if that removes the difference.
+
 Result : the result of the command, if any, up to the point of the timeout.  Function calls that have a timeout of 0 will not return any values ( obviously ).
 
 ## <a name="BE_ExtractScriptVariables">BE_ExtractScriptVariables</a> ( calculation )
