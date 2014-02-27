@@ -88,5 +88,6 @@ As yet, we have no fixed plans for the next release for things we need the plugi
 * conversion of barcodes inside images using http://zbar.sourceforge.net/
 * Read and write to Excel files ( see http://www.libxl.com/home.html )
 * Retrieve client hostname.
+* Allow a choice of shells on the Mac for BE_ExecuteSystemCommand
 
 If you'd like to see other items added, please contacts us at http://www.goya.com.au/contact
