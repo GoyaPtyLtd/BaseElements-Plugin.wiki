@@ -56,19 +56,31 @@ This page is to keep track of ideas for future development and plans for updates
 * Add TimeZone Offset functionality
 * Add default folder for the Select File/Folder functions
 
-## Version 3.0 - Next
+Version 2.1 - Complete
 
-* Progress dialog.
-* XQuery Support.
-* SMTP?
+* JSON Encode and decode
+* BE_Values_FilterOut ( textToFilter ; filterValues )
+* BE_Values_Sort ( listOfValues )
+* BE_Values_Unique ( listOfValues )
+* HTTP PUT with data
+* CURL option values
+* Progress Dialogs
+
+Version 2.2 - Complete
+
+* XPath as XML
+* Select Multiple Files in Select File Dialog
+* Output directory for Zip functions
+* ISO-8859-15 Encoding Fix
+* XML Validation
 
 ## Future and ideas
 
-* Boolean operations on Lists.  So NOT, AND ( like current FilterValues ) OR, etc.
-* List Sort
-* UniqueList
+As yet, we have no fixed plans for the next release for things we need the plugin to do.  We're open to suggestions or for ideas from other developers to sponsor new features.  The ideas below have been suggested by others, and we may consider these at some point.
+
 * Adapting the SQL to simpler functions like individual Select, or Create etc.
 * IMAP?  Ability to add mails to folders or monitor folders would be handy.
+* SMTP?
 * PDF. Optimize file size, join 2 files. https://github.com/joshcarr/Apple-Quartz-Filters
 * Dialogs. icons, fields, ??
 * Integrating the Karelia iMedia Browser : http://code.google.com/p/imedia/
