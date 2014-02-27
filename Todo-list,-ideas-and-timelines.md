@@ -56,7 +56,7 @@ This page is to keep track of ideas for future development and plans for updates
 * Add TimeZone Offset functionality
 * Add default folder for the Select File/Folder functions
 
-Version 2.1 - Complete
+## Version 2.1 - Complete
 
 * JSON Encode and decode
 * BE_Values_FilterOut ( textToFilter ; filterValues )
@@ -66,7 +66,7 @@ Version 2.1 - Complete
 * CURL option values
 * Progress Dialogs
 
-Version 2.2 - Complete
+## Version 2.2 - Complete
 
 * XPath as XML
 * Select Multiple Files in Select File Dialog
