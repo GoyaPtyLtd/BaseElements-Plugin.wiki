@@ -1002,7 +1002,7 @@ Result : a number, correspoding to the difference between UTC and local time.
 Unzips the archive file found at the path _archive_.  The unzipped file(s) are put into the same location as the zip file itself by default, or into the _output_directory_ folder if specified.  Any existing file(s) will be overwritten.
 
 Version : 1.3  
-Version : 2.1 added the output_directory parameter.
+Version : 2.2 added the output_directory parameter.
 
 Parameters :  
 archive : a system file path.  
@@ -1126,7 +1126,7 @@ Result : the text content of the nodes at the xpath location.
 Compresses the file found at the path _file_.  If the _archive_ parameter is not specified, then the zip file is put into the same folder as _file_ and has the .zip extension appended to the filename.  This will overwrite an existing file if it exists with that name already.
 
 Version : 1.3  
-Version : 2.1 added the archive parameter
+Version : 2.2 added the archive parameter
 
 Parameters :  
 file : a system file path.  
