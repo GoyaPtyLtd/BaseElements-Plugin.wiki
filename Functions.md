@@ -997,14 +997,16 @@ Version : 2.0
 
 Result : a number, correspoding to the difference between UTC and local time.  
 
-## <a name="BE_Unzip">BE_Unzip</a> ( archive )
+## <a name="BE_Unzip">BE_Unzip</a> ( archive {; output_directory} )
 
-Unzips the archive file found at the path _archive_.  The unzipped file(s) are put into the same location as the zip file itself.
+Unzips the archive file found at the path _archive_.  The unzipped file(s) are put into the same location as the zip file itself by default, or into the _output_directory_ folder if specified.  Any existing file(s) will be overwritten.
 
 Version : 1.3  
+Version : 2.1 added the output_directory parameter.
 
 Parameters :  
 archive : a system file path.  
+output_directory : a system folder path to put the result.
 
 Result : 0 on success.  Error values can be retrieved with BE_GetLastError.
 
@@ -1119,13 +1121,15 @@ namespaceList ( optional ) : Namespace list. Format "prefix1=href1 prefix2=href2
 
 Result : the text content of the nodes at the xpath location.  
 
-## <a name="BE_Zip">BE_Zip</a> ( file )
+## <a name="BE_Zip">BE_Zip</a> ( file {; archive} )
 
-Compresses the file found at the path _file_.  The zip file is put into the same folder as _file_ and has the .zip extension appended to the filename.  This will overwrite an existing file if it exists with that name already.
+Compresses the file found at the path _file_.  If the _archive_ parameter is not specified, then the zip file is put into the same folder as _file_ and has the .zip extension appended to the filename.  This will overwrite an existing file if it exists with that name already.
 
 Version : 1.3  
+Version : 2.1 added the archive parameter
 
 Parameters :  
 file : a system file path.  
+archive ( optional ) : the full path to the archive output file.  Will overwrite any existing file.
 
 Result : 0 on success or an OS level error code on failure.  
