@@ -69,6 +69,8 @@
 
 * [BE_StripXMLNodes](#BE_StripXMLNodes)
 
+* [BE_XML_Parse](#BE_XML_Parse)
+
 * [BE_XPath](#BE_XPath)
 
 * [BE_XPathAll](#BE_XPathAll)
@@ -901,6 +903,8 @@ Version : 1.0
 
 Version : 2.0 : Added the optional inFolder parameter.
 
+Version : 2.2 : Added the ability to select multiple files.
+
 Parameters :  
 prompt : the text to display in the dialog.  
 inFolder ( optional ) : The folder to start in when opening the dialog.  Defaults to the last used folder.  
@@ -1006,7 +1010,7 @@ Version : 2.2 added the output_directory parameter.
 
 Parameters :  
 archive : a system file path.  
-output_directory : a system folder path to put the result.
+output_directory ( optional ) : a system folder path to put the result.
 
 Result : 0 on success.  Error values can be retrieved with BE_GetLastError.
 
@@ -1091,16 +1095,34 @@ append ( optional ) : True or False - True will append to the file, False or no 
 
 Result : 0 on success, ? for an invalid path and a OS error code on failures.  
 
-## <a name="BE_XPath">BE_XPath</a> ( xml; xpath {; namespaceList } )
+## <a name="BE_XML_Parse">BE_XML_Parse</a> ( path )
+
+Parses an XML file to determine if it's properly formed.  Does not check XSD details, just whether every tag is properly opened and closed. 
+
+Version : 2.2 
+
+Parameters :  
+path : a system file path to the xml file to check. (for example, "/Users/johndoe/Documents/helloworld.xml" on OS X or "C:\Users\johndoe\Desktop\helloworld.xml" on Win7) 
+
+Result : the error result, if any.  A properly formed result will return no value at all, and so can be checked with IsEmpty.  Any error will include the text result of the error.  
+
+Examples :
+
+BE_XML_Parse ( BE_SelectFile ( "" ) )
+
+## <a name="BE_XPath">BE_XPath</a> ( xml; xpath {; namespaceList ; asText } )
 
 This finds the first instance of a node at the path _xpath_ within the text _xml_. 
 
 Version : 1.2 
 
+Version : 2.2 : Added the optional asText parameter.
+
 Parameters :  
 xml : the XML text to use.  
 xpath : the path to the node you require.  
 namespaceList ( optional ) : Namespace list. Format "prefix1=href1 prefix2=href2..." 
+asText ( optional ) : Whether to return the XML nodeset as text instead of the standard XPath result.  Allows you to get raw XML from the source.
 
 Result : the text content of the nodes at the xpath location.  
 
