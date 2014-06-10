@@ -367,7 +367,7 @@ Result : 0 for success, 0 if the file doesn't exist, 1 if the file to delete is 
 
 Examples :
 
-`BE_DeleteFile ( "/Users/username/Desktop/myNewFolder" ) //deletes a folder, if it's empty`
+`BE_DeleteFile ( "/Users/username/Desktop/myNewFolder" ) //deletes a folder and all of it's contents
 `BE_DeleteFile ( "/Users/username/Desktop/fileA.fp7" ) //deletes a file`
 
 
