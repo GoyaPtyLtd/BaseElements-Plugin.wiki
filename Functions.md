@@ -911,7 +911,7 @@ inFolder ( optional ) : The folder to start in when opening the dialog.  Default
 
 Result : the path to the file selected, or an empty string if the user cancels.  
 
-## <a name="BE_SelectFolder">BE_SelectFolder</a> ( prompt )
+## <a name="BE_SelectFolder">BE_SelectFolder</a> ( prompt {; inFolder } )
 
 Displays the standard OS select folder dialog which doesn't allow you to choose a file, only a folder.  Changes the title of the dialog to the _prompt_ specified.
 
