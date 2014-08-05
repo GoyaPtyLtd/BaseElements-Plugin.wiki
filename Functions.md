@@ -561,7 +561,7 @@ Result : the value found at the domain, stored against the key.  Returns blank i
 
 ## <a name="BE_GetURL">BE_GetURL</a> ( url {; filename ; username ; password } )
 
-Does a http GET function and returns the results.  This uses the curl library so output will be similar to that.
+Does a http GET function and returns the results.  This uses the curl library so output will be similar to that.  This is used in conjunction with the _BE_HTTP_Set_Custom_Header_ function to set custom headers in advance and the _BE_HTTP_Response_Code_ and _BE_HTTP_Response_Headers_ functions to get the result values after the GET is complete.
 
 Version : 1.2  
 
