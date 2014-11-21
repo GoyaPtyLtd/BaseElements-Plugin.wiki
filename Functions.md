@@ -120,6 +120,8 @@
 
 * [BE_Encrypt_AES](#BE_Encrypt_AES)
 
+* [BE_Decrypt_AES](#BE_Decrypt_AES)
+
 * [BE_Base64_URL_Encode](#BE_Base64_URL_Encode)
 
 * [BE_MessageDigest](#BE_MessageDigest)
