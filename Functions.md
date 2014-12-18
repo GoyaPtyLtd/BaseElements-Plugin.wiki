@@ -359,7 +359,13 @@ Examples :
 
 Sets one of the Curl library optional variables, as used in all of the HTTP functions.  The list of possible options is documented here : http://www.goya.com.au/blog/curl-options-our-filemaker-plugin  but the list of possible values depends on the option being set.  Some require explicit values ( such as CURLOPT_USERAGENT ) and others require a flag.  The full list of options and their possible values is in the curl documentation here : 
 
-http://curl.haxx.se/libcurl/c/curl_easy_setopt.html
+[](http://curl.haxx.se/libcurl/c/curl_easy_setopt.html)
+
+Restoring all values to their default can be done with 
+
+`BE_Curl_Set_Option ( "" ; "" ).`
+
+Restoring any one value to it's default state requires you to send the default value for that option, which will be different depending on the option you used.
 
 Version : 2.1
 
