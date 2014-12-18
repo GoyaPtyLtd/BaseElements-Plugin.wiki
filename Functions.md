@@ -87,9 +87,9 @@
 
 **URLs**
 
-* [BE_GetURL](#BE_GetURL)
+* [BE_Curl_Set_Option](#BE_Curl_Set_Option)
 
-* [BE_SaveURLToFIle](#BE_SaveURLToFIle)
+* [BE_GetURL](#BE_GetURL)
 
 * [BE_OpenURL](#BE_OpenURL)
 
@@ -347,13 +347,31 @@ Version : 2.1 : changed the folder to be recursive, so any required subfolders a
 Parameters :  
 path : a system file path.  
 
-Result : 0 for success, or an OS error number for failure, eg : 2 if the folder was not created successfully (usually because the path is invalid).  
+Result : 0 for success, or ? for an error.  An OS error number is returned in the BE_GetLastError function for failure, eg : 2 if the folder was not created successfully (usually because the path is invalid).  
 
 Examples :
 
 `BE_CreateFolder ( "/Users/username/Desktop/myNewFolder" )`
-`BE_CreateFolder ( "/Users/username/Desktop/myNewFolder/anotherNewFolder" ) //Requires v2.1.0 or later.  Creates both myNewFolder and anotherNewFolder.`
 
+`BE_CreateFolder ( "/Users/username/Desktop/myNewFolder/anotherNewFolder" ) //Creates both myNewFolder and anotherNewFolder. Requires v2.1.0 or later.`
+
+## <a name="BE_Curl_Set_Option">BE_Curl_Set_Option</a> ( option ; value )
+
+Sets one of the Curl library optional variables, as used in all of the HTTP functions.  The list of possible options is documented here : http://www.goya.com.au/blog/curl-options-our-filemaker-plugin  but the list of possible values depends on the option being set.  Some require explicit values ( such as CURLOPT_USERAGENT ) and others require a flag.  The full list of options and their possible values is in the curl documentation here : 
+
+http://curl.haxx.se/libcurl/c/curl_easy_setopt.html
+
+Version : 2.1
+
+Parameters :  
+option : the name of the option to set.  
+option : the value to set it to.  
+
+Result : NA  
+
+Examples :
+
+`BE_Curl_Set_Option ( "CURLOPT_HTTPAUTH" ; 1 ) //Use "Basic" Authentication`
 
 ## <a name="BE_CurrentTimeMilliseconds">BE_CurrentTimeMilliseconds</a>
 
