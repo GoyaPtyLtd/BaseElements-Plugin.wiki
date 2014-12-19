@@ -82,9 +82,9 @@
 
 **FileMaker**
 
-* [BE_FileMaker_Fields](#BE_FileMaker_Fields)  **Deprecated**
+* [BE_FileMaker_Fields](#BE_FileMaker_Fields)  **Removed**
 
-* [BE_FileMaker_Tables](#BE_FileMaker_Tables)  **Deprecated**
+* [BE_FileMaker_Tables](#BE_FileMaker_Tables)  **Removed**
 
 
 **URLs**
@@ -169,7 +169,7 @@
 
 * [BE_ExecuteScript](#BE_ExecuteScript)
 
-* [BE_ExecuteShellCommand](#BE_ExecuteShellCommand)  **Deprecated**
+* [BE_ExecuteShellCommand](#BE_ExecuteShellCommand)  **Removed**
 
 * [BE_ExecuteSystemCommand](#BE_ExecuteSystemCommand)
 
@@ -478,6 +478,8 @@ Version : 1.2 : Modified to include an optional waitForResponse parameter.
 
 Version : 2.0 : Deprecated.
 
+Version : 3.0 : Removed.
+
 Parameters :  
 command : the content of the command to run.  
 waitForResponse ( optional ) : If True will wait for the command to complete.  If false will return to FileMaker immediatly regardless of the result.  
@@ -544,6 +546,10 @@ Returns a list of the fields in the current open file.
 
 Version : 1.1  
 
+Version : 2.0 : Deprecated.
+
+Version : 3.0 : Removed.
+
 Result :  returns a list of fields with the following values separated by tabs :  
 	table occurrence name  
 	name  
@@ -560,6 +566,10 @@ Result :  returns a list of fields with the following values separated by tabs :
 Returns a list of the Tables in the current open file.
 
 Version : 1.1  
+
+Version : 2.0 : Deprecated.
+
+Version : 3.0 : Removed.
 
 Result : returns a list of TOs with the following values separated by tabs :  
 	table occurrence name  
