@@ -278,7 +278,9 @@ Result : You can either encode plain text or binary files.  If you're encoding a
 Examples :
 
 `BE_Base64_Encode ( "sometexthere" )  //just encoding plain text`
+
 `BE_Base64_Encode ( tableName::textField )  //just encoding plain text`
+
 `BE_Base64_Encode ( tableName::containerField )  //encoding the file from an "Insert File" script step. ( "Insert Image" won't work. )`
 
 
@@ -309,8 +311,8 @@ Version : 1.0
 
 Result : A text list of clipboard formats, for example, copying FileMaker Script Steps on the mac will give the formats :
 
-dyn.ah62d4rv4gk8zuxnxnq
-CorePasteboardFlavorType 0x584D5353
+	dyn.ah62d4rv4gk8zuxnxnq
+	CorePasteboardFlavorType 0x584D5353
 
 ## <a name="BE_ClipboardText">BE_ClipboardText</a> ( format )
 
@@ -420,7 +422,8 @@ Result : 0 for success, 0 if the file doesn't exist, 1 if the file to delete is 
 
 Examples :
 
-`BE_DeleteFile ( "/Users/username/Desktop/myNewFolder" ) //deletes a folder and all of it's contents
+`BE_DeleteFile ( "/Users/username/Desktop/myNewFolder" ) //deletes a folder and all of it's contents`
+
 `BE_DeleteFile ( "/Users/username/Desktop/fileA.fp7" ) //deletes a file`
 
 
@@ -551,6 +554,7 @@ Version : 2.0 : Deprecated.
 Version : 3.0 : Removed.
 
 Result :  returns a list of fields with the following values separated by tabs :  
+
 	table occurrence name  
 	name  
 	type  
@@ -572,6 +576,7 @@ Version : 2.0 : Deprecated.
 Version : 3.0 : Removed.
 
 Result : returns a list of TOs with the following values separated by tabs :  
+
 	table occurrence name  
 	table occurrence id  
 	table name  
@@ -873,9 +878,13 @@ Result : Returns the value at path.
 Examples :
 
 `BE_JSONPath ( $json ; "$.key" )`
+
 `BE_JSONPath ( $json ; "$.obj.key" )`
+
 `BE_JSONPath ( $json ; "$.arr[0]" )`
+
 `BE_JSONPath ( $json ; "$.obj.arr[0]" )`
+
 `BE_JSONPath ( $json ; "$.obj.arr[0].key" )`
 
 
@@ -992,6 +1001,7 @@ Result : no result.
 Examples :
 
 `BE_ProgressDialog ( "title" ; "description" ) //Show a barber pole dialog`
+
 `BE_ProgressDialog ( "title" ; "description" ; 9 ) //Show a progress dialog with 10 steps ( 0 through 9 )`
 
 ## <a name="BE_ProgressDialog_Update">BE_ProgressDialog_Update</a> ( number {; description } )
@@ -1009,7 +1019,9 @@ Result : no result.  However, the BE_GetLastError will return 0 for a successful
 Examples :
 
 `BE_ProgressDialog_Update ( 1 ; "description" ) //Closes a barber pole dialog`
+
 `BE_ProgressDialog ( "title" ; "description" ; $loopCount ) //Move the progress along to the next value`
+
 `BE_ProgressDialog ( "title" ; "description" ; 10 ) //Close a progress dialog that started with maxiumum 9, and had 10 steps ( 0 through 9 )`
 
 ## <a name="BE_ReadTextFromFile">BE_ReadTextFromFile</a> ( path )
@@ -1110,8 +1122,9 @@ key : the key code for the value to set.
 value : value to store.  
 domain ( optional ) : the domain value of where to locate the preference file.  If not included, it will be 
 
-    Mac :  au.com.goya.baseelements.plugin-user  
-    Windows : Software\\Goya\\BaseElements\\PluginUser    ( stored inside HKEY_CURRENT_USER ).  
+Mac :  au.com.goya.baseelements.plugin-user  
+
+Windows : Software\\Goya\\BaseElements\\PluginUser    ( stored inside HKEY_CURRENT_USER ).  
 
 You can override the domain to specify a different file name on the mac, or a different path on Windows.  To respect the various OS conventions you should use something similar to the above.  
 
