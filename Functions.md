@@ -386,6 +386,8 @@ Result : NA
 Examples :
 
 `BE_Curl_Set_Option ( "CURLOPT_HTTPAUTH" ; 1 ) //Use "Basic" Authentication`
+`BE_Curl_Set_Option ( "CURLOPT_HTTPAUTH" ) //Clear out any previous custom settings for this option`
+`BE_Curl_Set_Option //Clear all custom options at once.`
 
 ## <a name="BE_CurrentTimeMilliseconds">BE_CurrentTimeMilliseconds</a>
 
