@@ -371,7 +371,7 @@ Sets one of the Curl library optional variables, as used in all of the HTTP func
 
 Restoring all values to their default can be done with 
 
-`BE_Curl_Set_Option ( "" ; "" )`
+`BE_Curl_Set_Option`
 
 Restoring any one value to it's default state requires you to send the default value for that option, which will be different depending on the option you used.
 
