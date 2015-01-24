@@ -30,8 +30,6 @@
 
 * [BE_DeleteFile](#BE_DeleteFile)
 
-* [BE_DeleteFile](#BE_DeleteFile)
-
 * [BE_FileExists](#BE_FileExists)
 
 * [BE_FileSize](#BE_FileSize)
