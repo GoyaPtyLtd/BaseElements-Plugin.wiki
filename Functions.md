@@ -597,7 +597,7 @@ columnSeparator ( optional ) : the column separator for the output data - single
 rowSeparator ( optional ) : the row separator for the output data - single characters only.  
 database ( optional, introduced in 1.3 ) : allows you to specify an open database other than the current one.  
 
-Result : ???  
+Result : Empty String or ? for direct errors.  All SQL/DDL errors can be obtained via the BE_GetLastDDLError function.
 
 ## <a name="BE_FileSize">BE_FileSize</a> ( path )
 
