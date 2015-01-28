@@ -169,9 +169,9 @@
 
 * [BE_ExecuteShellCommand](#BE_ExecuteShellCommand)  **Removed**
 
-* [BE_ExportFieldContents](#BE_ExportFieldContents)
-
 * [BE_ExecuteSystemCommand](#BE_ExecuteSystemCommand)
+
+* [BE_ExportFieldContents](#BE_ExportFieldContents)
 
 * [BE_ExtractScriptVariables](#BE_ExtractScriptVariables)
 
