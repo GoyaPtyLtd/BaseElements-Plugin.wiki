@@ -1300,7 +1300,7 @@ BE_XML_Parse ( BE_SelectFile ( "" ) )
 
 ## <a name="BE_XPath">BE_XPath</a> ( xml; xpath {; namespaceList ; asText } )
 
-This finds the first instance of a node at the path _xpath_ within the text _xml_. 
+This finds the first instance of a node at the path _xpath_ within the text _xml_.  This function is based on the libxml library which only supports XPath 1.0 http://xmlsoft.org
 
 Version : 1.2 
 Version : 2.2 : Added the optional asText parameter.
@@ -1319,7 +1319,7 @@ Examples :
 
 ## <a name="BE_XPathAll">BE_XPathAll</a> ( xml; xpath {; namespaceList } )
 
-This finds all instances of a node at the path _xpath_ within the text _xml_. 
+This finds all instances of a node at the path _xpath_ within the text _xml_.    This function is based on the libxml library which only supports XPath 1.0 http://xmlsoft.org
 
 Version : 1.2  
 
