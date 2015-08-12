@@ -19,9 +19,9 @@ We do have plans already to add other functions to this plugin.  See the [[Todo-
 
 <strong>Documentation</strong>
 
-A full list of the functions and the details of them is available here on the wiki page :
+A full list of the functions and the details of them is available here on the ZenDesk page :
 
-https://baseelementsplugin.zendesk.com/hc/en-us
+"https://baseelementsplugin.zendesk.com/hc/en-us":https://baseelementsplugin.zendesk.com/hc/en-us
 
 <strong>Licence</strong>
 
@@ -51,6 +51,6 @@ As at version 2.0, the plugin will work Mac and Windows in both 32 and 64 bit fo
 
 There is a sponsorship option available that lets you a support ongoing development of the plugin, and access technical support. This is an annual fee ( $199 for a single user or one person company, and $399 for a larger organisation ). There is no obligation to take this up, even if you subscribe, you still don't need to register the plugin, we will continue to open source all of the code, and there will not be a paid version that is different from the free one.
 
-For more details see here : http://www.goya.com.au/baseelements/plugin/sponsors
+For more details see here : "http://www.goya.com.au/baseelements/plugin/sponsors":http://www.goya.com.au/baseelements/plugin/sponsors
 
 If you're having a plugin related issue with one of our products, there are specific product related support pages for both <a href="http://baseelements.goya.com.au/">BaseElements</a> and <a href="http://refreshfm.goya.com.au/">RefreshFM</a>. 
