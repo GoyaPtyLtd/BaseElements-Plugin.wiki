@@ -1022,9 +1022,9 @@ Examples :
 
 `BE_ProgressDialog_Update ( 1 ; "description" ) //Closes a barber pole dialog`
 
-`BE_ProgressDialog ( "title" ; "description" ; $loopCount ) //Move the progress along to the next value`
+`BE_ProgressDialog_Update ( $loopCount ; "and an optional description update" ) //Move the progress along to the next value`
 
-`BE_ProgressDialog ( "title" ; "description" ; 10 ) //Close a progress dialog that started with maxiumum 9, and had 10 steps ( 0 through 9 )`
+`BE_ProgressDialog_Update ( 10 ) //Close a progress dialog that started with maxiumum 9, and had 10 steps ( 0 through 9 )`
 
 ## <a name="BE_ReadTextFromFile">BE_ReadTextFromFile</a> ( path )
 
