@@ -965,7 +965,7 @@ Result : True or False
 
 ## <a name="BE_OpenFile">BE_OpenFile</a> ( path )
 
-Opens the file at _path_ using the default application.
+Opens the file [or folder (tested on OS X)] at _path_ using the default application.
 
 Version : 1.3  
 
